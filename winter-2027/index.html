@@ -165,6 +165,8 @@ p{margin:0 0 10px}
 .row.hl b{color:var(--brown)}
 .state{display:inline-block;margin-left:6px;font:700 11.5px "Paperlogy",sans-serif;padding:1px 7px;border-radius:5px;background:var(--brown);color:var(--cream);vertical-align:2px}
 .state.r{background:var(--red);color:#fff}
+#time .row .sublink{display:inline-block;margin-top:4px;font-size:13px;color:var(--sub);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line)}
+#time .row .sublink:hover{color:var(--red);text-decoration-color:currentColor}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .chips span{font-size:13px;background:var(--paper);border:1px solid #e6cfa9;color:var(--brown);padding:3px 10px;border-radius:999px}
 /* 온라인 입회원서 */
@@ -689,8 +691,7 @@ footer{grid-column:1/-1}
 <div class="row"><div><span class="tm d">09:00</span></div><div><b>기상 · 아침 식사 · 숙소 정리</b></div></div>
 <div class="row"><div><span class="tm d">09:30</span><small>~10:00</small></div><div><b>고요한 아침 거룩한 말씀</b><p>조별 QT</p></div></div>
 <div class="row hl"><div><span class="tm d">10:00</span><small>~12:00</small></div><div><b>이심전심 토크콘서트</b><p>정혜정 간사</p></div></div>
-<div class="row"><div><span class="tm d">12:00</span><small>~14:00</small></div><div><b>점심 식사</b></div></div>
-<div class="row"><div><span class="tm d">13:00</span><small>~14:30</small></div><div><b>교사세미나<span class="state r">교사</span></b><p>소진희 교수</p></div></div>
+<div class="row"><div><span class="tm d">12:00</span><small>~14:00</small></div><div><b>점심 식사</b><a class="sublink" href="#teach">13:00–14:30 교사세미나 <span style="white-space:nowrap">(교사·교역자)&nbsp;→</span></a></div></div>
 <div class="row"><div><span class="tm d">14:00</span><small>~16:00</small></div><div><b>SFC 박람회</b></div></div>
 <div class="row hl"><div><span class="tm d">16:00</span><small>~17:30</small></div><div><b>선택특강</b><div class="chips"><span>AI와 윤리</span><span>진로</span><span>공동체</span></div></div></div>
 <div class="row"><div><span class="tm d">17:30</span><small>~19:00</small></div><div><b>저녁식사 · 정기대회</b><p>지방별로 모여 정기대회를 진행해요</p></div></div>
