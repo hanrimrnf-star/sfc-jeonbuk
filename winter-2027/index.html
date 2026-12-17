@@ -1018,16 +1018,16 @@ document.querySelectorAll('[data-dl]').forEach(b=>b.addEventListener('click',asy
 })();
 /* 두 화면 전환: 같은 링크, #join 이면 온라인 입회 (대표자 확인을 먼저 거침) */
 {const vI=document.getElementById('vInfo'),vJ=document.getElementById('vJoin'),fj=document.querySelector('.fjoin'),gate=document.getElementById('jgate');let was=null,back=null;
- const ok=()=>{try{return sessionStorage.getItem('w27-rep')==='1'}catch(e){return false}};
+ let passed=false;const ok=()=>passed;
  const show2=j=>{if(j===was)return;vJ.hidden=!j;vI.hidden=j;document.body.classList.toggle('is-join',j);
    document.title=j?'온라인 입회 · 2027 전라권역 SFC 겨울중고생대회':'2027 전라권역 SFC 겨울중고생대회';
    if(was!==null&&(j||location.hash==='#hero'||!location.hash))scrollTo(0,0);was=j};
  const route=()=>{const j=location.hash==='#join';
   if(j&&!ok()){show2(false);gate.hidden=false;document.body.classList.add('gated');document.getElementById('jgYes').focus();return}
-  show2(j);
+  if(!j)passed=false;show2(j);
   if(!j&&location.hash&&location.hash!=='#hero'){const t=document.querySelector(location.hash);t&&requestAnimationFrame(()=>t.scrollIntoView())}};
  const close=()=>{gate.hidden=true;document.body.classList.remove('gated')};
- document.getElementById('jgYes').addEventListener('click',()=>{try{sessionStorage.setItem('w27-rep','1')}catch(e){}close();show2(true)});
+ document.getElementById('jgYes').addEventListener('click',()=>{passed=true;close();show2(true)});
  const no=()=>{close();try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}show2(false);
    if(back!=null)scrollTo(0,back);const t=document.getElementById('toast');if(t){t.textContent='학생·교사 개인은 교회 선생님께 신청해 주세요';t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2200)}};
  document.getElementById('jgNo').addEventListener('click',no);
