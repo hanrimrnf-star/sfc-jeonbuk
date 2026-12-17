@@ -192,7 +192,7 @@ p{margin:0 0 10px}
 .seg input:checked+i{background:var(--brown);color:var(--cream);border-color:var(--brown)}
 .seg input:focus-visible+i{box-shadow:0 0 0 3px rgba(211,154,94,.4)}
 .seg.bad i{border-color:var(--red)}
-.ck[hidden]{display:none}
+.ck[hidden],.sepw[hidden]{display:none}
 .ck{display:flex;gap:8px;align-items:center;font-size:14.5px;margin:-2px 0 12px}
 .ck input,.agree input{width:20px;height:20px;accent-color:var(--red);flex:none}
 .addp{width:100%;margin:12px 0 20px;border:1.5px dashed var(--tan)!important}
@@ -490,6 +490,9 @@ h2{font-size:36px}
 .grid td:first-child{border-left:0;text-align:center;color:var(--sub);font-size:13px}
 .grid tr:last-child td{border-bottom:0}
 .grid input{width:100%;height:40px;box-sizing:border-box;border:0;background:transparent;padding:0 8px;font:500 15px "Paperlogy",sans-serif;color:var(--brown);border-radius:0}
+.grid select{width:100%;height:40px;border:0;background:transparent;padding:0 6px;font:500 15px "Paperlogy",sans-serif;color:var(--brown);cursor:pointer}
+.grid select:disabled{color:#c9b6a8;cursor:default}
+.grid select:focus{outline:2px solid var(--tan);outline-offset:-2px;background:#fffaf2}
 .grid input:focus{outline:2px solid var(--tan);outline-offset:-2px;background:#fffaf2}
 .grid td.bad-val,.grid td.need{background:#fde8e4}
 .grid td.bad-val input{color:var(--red);font-weight:700}
@@ -850,7 +853,7 @@ footer{grid-column:1/-1}
 <div class="pltools"><button type="button" class="linkb" id="apclear">모두 지우기</button></div>
 <div class="ghelp">
 <p><b>엑셀·구글 시트·한글·워드의 표</b>에서 <b>이름 · 성별 · 학년 · 연락처 · 교사 숙소</b> 순서로 복사한 뒤, 아래 표의 첫 칸을 누르고 <kbd>Ctrl</kbd>+<kbd>V</kbd> 하세요.</p>
-<ul><li>성별: 남, 여</li><li>학년: 원서 규칙 1~7(중1=1 … 고3=6, 예비대학생=7) 또는 중1~고3 · 예비대학생 · 교사 · 교역자</li><li>교사 숙소: 운동원과 방을 따로 쓸 교사·교역자만 0</li></ul>
+<ul><li>성별: 남, 여</li><li>학년: 원서 규칙 1~7(중1=1 … 고3=6, 예비대학생=7) 또는 중1~고3 · 예비대학생 · 교사 · 교역자</li><li>교사 숙소: 학년이 교사·교역자인 줄은 ‘함께 / 따로’를 꼭 골라 주세요 (붙여 넣을 때 0은 ‘따로’)</li></ul>
 <p>규칙에 맞지 않는 값은 빨간 칸으로 남아요. 칸을 눌러 목록에서 골라 주세요.</p>
 </div>
 <div class="miss" id="apmiss" hidden></div>
@@ -891,7 +894,7 @@ footer{grid-column:1/-1}
 <label class="f fg"><span>학년</span><select data-k="grade" required><option value="">선택</option><optgroup label="중학생"><option>중1</option><option>중2</option><option>중3</option></optgroup><optgroup label="고등학생"><option>고1</option><option>고2</option><option>고3</option></optgroup><option>예비대학생</option><optgroup label="교사·교역자"><option>교사</option><option>교역자</option></optgroup></select></label>
 <label class="f ft"><span>연락처</span><input data-k="tel" type="tel" inputmode="numeric" maxlength="13" autocomplete="off" placeholder="없으면 보호자 번호"></label>
 </div>
-<label class="ck sepw" hidden><input type="checkbox" data-k="sep"><span>운동원과 방을 따로 쓰기 원해요</span></label>
+<label class="f fr sepw" hidden><span>숙소 (교사·교역자)</span><select data-k="room"><option value="">선택</option><option value="함께">운동원과 함께</option><option value="따로">따로 쓰기</option></select></label>
 </li></template>
 </section>
 <section class="jalt">
@@ -1059,37 +1062,40 @@ document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()
   let m=s.match(/^중(?:학교)?([123])(?:학년)?$/);if(m)return'중'+m[1];m=s.match(/^고(?:등학교)?([123])(?:학년)?$/);if(m)return'고'+m[1];
   return['예비대학생','교사','교역자'].includes(s)?s:''};
  const SEP=v=>/^(0|o|ㅇ|○|●|v|✓|✔)$/i.test(String(v??'').trim());
+ const ROOM=v=>{const s=String(v??'').trim();return SEP(s)||/따로/.test(s)?'따로':/함께|같이/.test(s)?'함께':''};
  const staff=g=>g==='교사'||g==='교역자';
  const filled=d=>!!(d.name||d.sex||d.grade||d.tel||d.rawSex||d.rawGrade);
 
  /* ── 휴대폰: 카드 ── */
- function cardData(li){const o={sex:''};li.querySelectorAll('[data-k]').forEach(i=>{const k=i.dataset.k;if(i.type==='radio'){if(i.checked)o[k]=i.value}else if(i.type==='checkbox')o[k]=i.checked;else o[k]=i.value.trim()});o.el=li;return o}
+ function cardData(li){const o={sex:''};li.querySelectorAll('[data-k]').forEach(i=>{const k=i.dataset.k;if(i.type==='radio'){if(i.checked)o[k]=i.value}else if(i.type==='checkbox')o[k]=i.checked;else o[k]=i.value.trim()});o.room=staff(o.grade)?o.room||'':'';o.sep=o.room==='따로';o.el=li;return o}
  function addCard(d={}){const li=tpl.content.firstElementChild.cloneNode(true),id='p'+(++uid);
   li.querySelectorAll('input[type=radio]').forEach(r=>r.name=id+'sex');
   li.querySelector('[data-k=name]').value=d.name||'';li.querySelector('[data-k=tel]').value=d.tel||'';li.querySelector('[data-k=grade]').value=d.grade||'';
   li.querySelectorAll('[data-k=sex]').forEach(r=>r.checked=r.value===d.sex);
-  const g=li.querySelector('[data-k=grade]'),sw=li.querySelector('.sepw'),ck=sw.querySelector('input');
-  const sync=()=>{sw.hidden=!staff(g.value);if(sw.hidden)ck.checked=false};ck.checked=!!d.sep;sync();g.addEventListener('change',sync);
+  const g=li.querySelector('[data-k=grade]'),sw=li.querySelector('.sepw'),rm=sw.querySelector('select');
+  const sync=()=>{sw.hidden=!staff(g.value);if(sw.hidden)rm.value=''};rm.value=d.room||(d.sep?'따로':'');sync();g.addEventListener('change',sync);
   li.querySelector('.rm').addEventListener('click',()=>{li.remove();if(!pl.children.length)addCard();renum();changed()});
   pl.appendChild(li);return li}
 
  /* ── PC: 엑셀식 입력표 ── */
  const COLS=['name','sex','grade','tel','sep'];
  function addGridRow(d={}){const tr=document.createElement('tr');
-  tr.innerHTML='<td class="gn"></td><td><input data-c="name" maxlength="30" autocomplete="off" aria-label="이름"></td><td><input data-c="sex" list="dl-sex" maxlength="4" autocomplete="off" aria-label="성별"></td><td><input data-c="grade" list="dl-grade" maxlength="12" autocomplete="off" aria-label="학년"></td><td><input data-c="tel" inputmode="numeric" maxlength="13" autocomplete="off" aria-label="연락처"></td><td><input data-c="sep" maxlength="2" autocomplete="off" aria-label="교사 숙소" placeholder=""></td><td><button type="button" class="gx" aria-label="이 줄 지우기">×</button></td>';
-  const v={name:d.name||'',sex:d.sex||d.rawSex||'',grade:d.grade||d.rawGrade||'',tel:d.tel||'',sep:d.sep?'0':(d.rawSep||'')};
+  tr.innerHTML='<td class="gn"></td><td><input data-c="name" maxlength="30" autocomplete="off" aria-label="이름"></td><td><input data-c="sex" list="dl-sex" maxlength="4" autocomplete="off" aria-label="성별"></td><td><input data-c="grade" list="dl-grade" maxlength="12" autocomplete="off" aria-label="학년"></td><td><input data-c="tel" inputmode="numeric" maxlength="13" autocomplete="off" aria-label="연락처"></td><td><select data-c="sep" aria-label="교사 숙소" disabled><option value="">—</option><option value="함께">함께</option><option value="따로">따로</option></select></td><td><button type="button" class="gx" aria-label="이 줄 지우기">×</button></td>';
+  const v={name:d.name||'',sex:d.sex||d.rawSex||'',grade:d.grade||d.rawGrade||'',tel:d.tel||'',sep:d.room||(d.sep?'따로':'')};
   COLS.forEach(c=>tr.querySelector(`[data-c=${c}]`).value=v[c]);
   tr.querySelector('.gx').addEventListener('click',()=>{tr.remove();if(gb.rows.length<10)addGridRow();renum();changed()});
   gb.appendChild(tr);return tr}
  function gridData(tr){const g=c=>tr.querySelector(`[data-c=${c}]`).value.trim();
-  const rawSex=g('sex'),rawGrade=g('grade'),rawSep=g('sep'),grade=GRADE(rawGrade);
-  return{name:g('name'),sex:SEX(rawSex),grade,tel:g('tel'),sep:staff(grade)&&SEP(rawSep),rawSex,rawGrade,rawSep,el:tr}}
+  const rawSex=g('sex'),rawGrade=g('grade'),grade=GRADE(rawGrade),sel=tr.querySelector('[data-c=sep]'),st=staff(grade);
+  sel.disabled=!st;const t0=st?'선택':'—';if(sel.options[0].text!==t0)sel.options[0].text=t0;if(!st&&sel.value)sel.value='';
+  const room=st?sel.value:'';
+  return{name:g('name'),sex:SEX(rawSex),grade,tel:g('tel'),room,sep:room==='따로',rawSex,rawGrade,el:tr}}
  function markGrid(tr,d,show){const td=c=>tr.querySelector(`[data-c=${c}]`).parentElement;
-  const badS=d.rawSex&&!d.sex,badG=d.rawGrade&&!d.grade,badP=d.rawSep&&(!SEP(d.rawSep)||(d.grade&&!staff(d.grade)));
-  td('sex').classList.toggle('bad-val',!!badS);td('grade').classList.toggle('bad-val',!!badG);td('sep').classList.toggle('bad-val',!!badP);
-  td('sex').title=badS?'남 또는 여':'';td('grade').title=badG?'1~7, 중1~고3, 예비대학생, 교사, 교역자 중에서':'';td('sep').title=badP?'교사·교역자만 0':'';
-  const on=show&&filled(d);td('name').classList.toggle('need',on&&!d.name);td('sex').classList.toggle('need',on&&!d.rawSex);td('grade').classList.toggle('need',on&&!d.rawGrade);
-  return{badS,badG,badP}}
+  const badS=d.rawSex&&!d.sex,badG=d.rawGrade&&!d.grade;
+  td('sex').classList.toggle('bad-val',!!badS);td('grade').classList.toggle('bad-val',!!badG);
+  td('sex').title=badS?'남 또는 여':'';td('grade').title=badG?'1~7, 중1~고3, 예비대학생, 교사, 교역자 중에서':'';
+  const on=show&&filled(d);td('name').classList.toggle('need',on&&!d.name);td('sex').classList.toggle('need',on&&!d.rawSex);td('grade').classList.toggle('need',on&&!d.rawGrade);td('sep').classList.toggle('need',on&&staff(d.grade)&&!d.room);
+  return{badS,badG}}
  // 붙여넣기: 누른 칸부터 아래·오른쪽으로
  gb.addEventListener('paste',e=>{const inp=e.target.closest('input[data-c]');if(!inp)return;
   const t=(e.clipboardData||window.clipboardData).getData('text');if(!/[\t\n]/.test(t.replace(/\r?\n$/,'')))return;
@@ -1098,8 +1104,8 @@ document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()
   let r0=[...gb.rows].indexOf(inp.closest('tr')),c0=COLS.indexOf(inp.dataset.c),over=0;
   rows.forEach((cells,i)=>{const ri=r0+i;if(ri>=MAX){over++;return}while(gb.rows.length<=ri)addGridRow();
    const tr=gb.rows[ri];cells.forEach((v,j)=>{const c=COLS[c0+j];if(!c)return;let x=String(v).trim();
-    if(c==='tel')x=fmtTel(x);else if(c==='sex')x=SEX(x)||x;else if(c==='grade')x=GRADE(x)||x;else if(c==='sep')x=SEP(x)?'0':x;
-    tr.querySelector(`[data-c=${c}]`).value=x})});
+    if(c==='tel')x=fmtTel(x);else if(c==='sex')x=SEX(x)||x;else if(c==='grade')x=GRADE(x)||x;else if(c==='sep')x=ROOM(x);
+    const el=tr.querySelector(`[data-c=${c}]`);if(c==='sep'){el.disabled=false}el.value=x});gridData(tr)});
   checking=true;renum();changed();
   const r=recount();show(`${rows.length-over}줄을 붙여 넣었어요`+(r.issues?` · 확인 필요 ${r.issues}명`:''));
   if(over)fail(`한 번에 ${MAX}명까지 접수할 수 있어서 ${over}줄은 빠졌어요. 나눠서 접수해 주세요.`)});
@@ -1110,7 +1116,7 @@ document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()
   else if(e.key==='ArrowUp')to=tr.previousElementSibling;
   if(to){e.preventDefault();to.querySelector(`[data-c=${c}]`).focus()}});
  gb.addEventListener('focusout',e=>{const inp=e.target.closest('input[data-c]');if(!inp)return;const c=inp.dataset.c,v=inp.value.trim();
-  if(c==='tel')inp.value=fmtTel(v);else if(c==='sex'&&SEX(v))inp.value=SEX(v);else if(c==='grade'&&GRADE(v))inp.value=GRADE(v);else if(c==='sep'&&SEP(v))inp.value='0';recount()});
+  if(c==='tel')inp.value=fmtTel(v);else if(c==='sex'&&SEX(v))inp.value=SEX(v);else if(c==='grade'&&GRADE(v))inp.value=GRADE(v);recount()});
 
  /* ── 공통 ── */
  const rows=()=>view==='grid'?[...gb.rows].map(gridData):[...pl.children].map(cardData);
@@ -1121,24 +1127,25 @@ document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()
  function renum(){if(view==='grid')[...gb.rows].forEach((tr,i)=>tr.cells[0].textContent=i+1);
   else{const n=pl.children.length;[...pl.children].forEach((li,i)=>{li.querySelector('.no').textContent=(i+1)+'번째 참가자';li.querySelector('.rm').hidden=n===1})}
   recount()}
- function recount(){let m=0,w=0,n=0,issues=0;const lack={name:[],sex:[],grade:[],bad:[]};
-  rows().forEach(d=>{const on=filled(d);if(!on){if(view==='grid')markGrid(d.el,d,false);else ['fn','fs','fg'].forEach(k=>d.el.querySelector('.'+k).classList.remove('need'));return}
+ function recount(){let m=0,w=0,n=0,issues=0;const lack={name:[],sex:[],grade:[],room:[],bad:[]};
+  rows().forEach(d=>{const on=filled(d);if(!on){if(view==='grid')markGrid(d.el,d,false);else ['fn','fs','fg','fr'].forEach(k=>d.el.querySelector('.'+k).classList.remove('need'));return}
    n++;if(d.sex==='남')m++;if(d.sex==='여')w++;
-   let bad=false;if(view==='grid'){const b=markGrid(d.el,d,checking);bad=b.badS||b.badG||b.badP;if(bad)lack.bad.push(d.el)}
-   else{const s=checking;d.el.querySelector('.fn').classList.toggle('need',s&&!d.name);d.el.querySelector('.fs').classList.toggle('need',s&&!d.sex);d.el.querySelector('.fg').classList.toggle('need',s&&!d.grade)}
+   let bad=false;if(view==='grid'){const b=markGrid(d.el,d,checking);bad=b.badS||b.badG;if(bad)lack.bad.push(d.el)}
+   else{const s=checking;d.el.querySelector('.fn').classList.toggle('need',s&&!d.name);d.el.querySelector('.fs').classList.toggle('need',s&&!d.sex);d.el.querySelector('.fg').classList.toggle('need',s&&!d.grade);d.el.querySelector('.fr').classList.toggle('need',s&&staff(d.grade)&&!d.room)}
    const noS=view==='grid'?!d.rawSex:!d.sex,noG=view==='grid'?!d.rawGrade:!d.grade;
-   if(!d.name)lack.name.push(d.el);if(noS)lack.sex.push(d.el);if(noG)lack.grade.push(d.el);
-   if(bad||!d.name||noS||noG)issues++});
+   const noR=staff(d.grade)&&!d.room;
+   if(!d.name)lack.name.push(d.el);if(noS)lack.sex.push(d.el);if(noG)lack.grade.push(d.el);if(noR)lack.room.push(d.el);
+   if(bad||!d.name||noS||noG||noR)issues++});
   cnt.textContent=`남 ${m} · 여 ${w} · 계 ${n}명`;
   sum.innerHTML=n?`선입금 합계 <b>${(n*5).toLocaleString()}만원</b> (1인 5만원)`:'';
-  const items=[['name','이름 빠짐'],['sex','성별 빠짐'],['grade','학년 빠짐'],['bad','규칙에 안 맞는 값']].filter(([k])=>lack[k].length);
+  const items=[['name','이름 빠짐'],['sex','성별 빠짐'],['grade','학년 빠짐'],['room','숙소 빠짐'],['bad','규칙에 안 맞는 값']].filter(([k])=>lack[k].length);
   miss.hidden=!(checking&&items.length);miss.innerHTML='';
   if(!miss.hidden){const t=document.createElement('span');t.textContent='확인이 필요해요';miss.append(t);
    items.forEach(([k,l])=>{const b=document.createElement('button');b.type='button';b.textContent=`${l} ${lack[k].length}명`;
     b.addEventListener('click',()=>{const el=lack[k][0];el.scrollIntoView({block:'center',behavior:'smooth'});
-     const q=view==='grid'?(k==='bad'?'td.bad-val input':`[data-c=${k}]`):(k==='sex'?'input[type=radio]':`[data-k=${k}]`);(el.querySelector(q)||el.querySelector('input')).focus({preventScroll:true})});miss.append(b)})}
+     const q=view==='grid'?(k==='bad'?'td.bad-val input':k==='room'?'[data-c=sep]':`[data-c=${k}]`):(k==='sex'?'input[type=radio]':`[data-k=${k}]`);(el.querySelector(q)||el.querySelector('input')).focus({preventScroll:true})});miss.append(b)})}
   return{n,m,w,lack,issues}}
- const clean=d=>({name:d.name,sex:d.sex,grade:d.grade,tel:d.tel,sep:!!d.sep,rawSex:d.rawSex||'',rawGrade:d.rawGrade||'',rawSep:d.rawSep||''});
+ const clean=d=>({name:d.name,sex:d.sex,grade:d.grade,tel:d.tel,room:d.room||'',sep:!!d.sep,rawSex:d.rawSex||'',rawGrade:d.rawGrade||''});
  let saveT;function changed(){clearTimeout(saveT);saveT=setTimeout(()=>{store.set(KEY,JSON.stringify({group:{name:f.gname.value.trim(),rep:f.grep.value.trim(),tel:f.gtel.value.trim()},people:rows().filter(filled).map(clean)}))},300)}
  function load(){try{return JSON.parse(store.get(KEY)||'null')}catch(e){return null}}
  function applyView(){const v=PC.matches?'grid':'card';if(v===view)return;const keep=view?rows().filter(filled).map(clean):null;view=v;if(keep)setRows(keep)}
@@ -1164,7 +1171,7 @@ document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()
   if(h<0)return{g,list:null};const m=colMap(rs[h]);
   const list=rs.slice(h+1).filter(r=>{const n=String(r[m.name]??'').trim(),a=String(r[0]??'').trim();return n&&a!=='*'&&n!=='홍길동'}).map(r=>{
    const rawSex=String(r[m.sex]??'').trim(),rawGrade=String(r[m.grade]??'').trim(),rawSep=m.sep!=null?String(r[m.sep]??'').trim():'',grade=GRADE(rawGrade);
-   return{name:String(r[m.name]).trim(),sex:SEX(rawSex),grade,tel:m.tel!=null?fmtTel(r[m.tel]):'',sep:staff(grade)&&SEP(rawSep),rawSex,rawGrade,rawSep}});
+   const room=staff(grade)?ROOM(rawSep):'';return{name:String(r[m.name]).trim(),sex:SEX(rawSex),grade,tel:m.tel!=null?fmtTel(r[m.tel]):'',room,sep:room==='따로',rawSex,rawGrade}});
   return{g,list}}
  let xlsxP;const loadXLSX=()=>xlsxP||(xlsxP=new Promise((ok,no)=>{if(window.XLSX)return ok(window.XLSX);const s=document.createElement('script');s.src='files/xlsx.mini.min.js';s.onload=()=>ok(window.XLSX);s.onerror=()=>{xlsxP=null;no(new Error('load'))};document.head.append(s)}));
  $('apfile').addEventListener('change',async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;
@@ -1196,9 +1203,9 @@ document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()
   const list=rows().filter(filled);
   if(!list.length){const n=f.querySelector(view==='grid'?'[data-c=name]':'[data-k=name]');return fail('참가자를 한 명 이상 적어 주세요.',n)}
   checking=true;const r=recount();
-  if(r.issues){const d=list.find(x=>!x.name||!x.sex||!x.grade||(view==='grid'&&x.rawSep&&(!SEP(x.rawSep)||!staff(x.grade)))),k=rows().indexOf(d)+1;
-   const what=!d.name?'이름':!d.sex?(d.rawSex?'성별 값':'성별'):!d.grade?(d.rawGrade?'학년 값':'학년'):'교사 숙소 값';
-   const q=view==='grid'?{이름:'[data-c=name]','성별':'[data-c=sex]','성별 값':'[data-c=sex]',학년:'[data-c=grade]','학년 값':'[data-c=grade]','교사 숙소 값':'[data-c=sep]'}[what]:(!d.name?'[data-k=name]':!d.sex?'.seg':'[data-k=grade]');
+  if(r.issues){const d=list.find(x=>!x.name||!x.sex||!x.grade||(staff(x.grade)&&!x.room)),k=rows().indexOf(d)+1;
+   const what=!d.name?'이름':!d.sex?(d.rawSex?'성별 값':'성별'):!d.grade?(d.rawGrade?'학년 값':'학년'):'숙소(함께·따로)';
+   const q=view==='grid'?{이름:'[data-c=name]','성별':'[data-c=sex]','성별 값':'[data-c=sex]',학년:'[data-c=grade]','학년 값':'[data-c=grade]','숙소(함께·따로)':'[data-c=sep]'}[what]:(!d.name?'[data-k=name]':!d.sex?'.seg':!d.grade?'[data-k=grade]':'[data-k=room]');
    return fail(`확인이 필요한 참가자가 ${r.issues}명 있어요. ${d.name||k+'번째 줄'}의 ${what}부터 확인해 주세요.`,d.el.querySelector(q))}
   if(list.length>MAX)return fail(`한 번에 ${MAX}명까지 접수할 수 있어요. 나눠서 접수해 주세요.`);
   if(!f.agree.checked)return fail('개인정보 수집·이용 동의 확인에 체크해 주세요.',f.agree.closest('.agree'));
