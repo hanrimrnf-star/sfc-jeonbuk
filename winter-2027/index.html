@@ -219,6 +219,8 @@ p{margin:0 0 10px}
 .bulk{border:1.5px dashed var(--tan);border-radius:16px;padding:14px;margin-bottom:22px;background:#fffaf2}
 .bulk>b{display:block;font-size:16px}.bulk>p{margin:4px 0 10px;font-size:14px;color:var(--sub)}
 .bulkb{display:flex;flex-wrap:wrap;gap:8px}
+.fmsg{margin:10px 0 0;padding:9px 12px;border-radius:10px;background:#e9f4e7;color:#2f6b2a;font-size:14px;font-weight:700}
+.fmsg.bad{background:#f7e9e6;color:var(--red)}
 .fileb{position:relative;overflow:hidden}.fileb input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}
 .fileb:focus-within{box-shadow:0 0 0 3px rgba(211,154,94,.45)}
 .pltools{display:flex;justify-content:flex-end;gap:14px;margin:-6px 0 6px}
@@ -847,7 +849,8 @@ footer{grid-column:1/-1}
 <div class="bulk">
 <b class="d">엑셀 원서를 작성하셨다면 그대로 올리세요</b>
 <p>원서 파일을 올리면 아래 참가자 칸이 채워져요. 접수 전에 한 번 확인해 주세요.</p>
-<div class="bulkb"><label class="btn sm fileb"><input type="file" id="apfile" accept=".xlsx,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel">엑셀 원서 올리기</label></div>
+<div class="bulkb"><label class="btn sm fileb"><input type="file" id="apfile" accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv">엑셀 원서 올리기</label></div>
+<p class="fmsg" id="apfmsg" role="status" hidden></p>
 </div>
 <div class="plhead"><b class="d">참가자</b><span class="cnt" id="apcnt" aria-live="polite">남 0 · 여 0 · 계 0명</span></div>
 <div class="pltools"><button type="button" class="linkb" id="apclear">모두 지우기</button></div>
@@ -1162,10 +1165,10 @@ document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()
 
  /* 엑셀 원서 올리기 */
  function fillGroup(g){if(g.name&&!f.gname.value)f.gname.value=String(g.name).trim();if(g.rep&&!f.grep.value)f.grep.value=String(g.rep).trim();if(g.tel&&!f.gtel.value)f.gtel.value=fmtTel(g.tel)}
- const colMap=row=>{const m={};row.forEach((c,i)=>{const s=String(c??'').replace(/\s/g,'');
+ const colMap=row=>{const m={};row.forEach((c,i)=>{const s=String(c??'').replace(/\s/g,'');if(s.length>12)return;
   if(m.name==null&&/이름|성명/.test(s))m.name=i;else if(m.sex==null&&/성별/.test(s))m.sex=i;else if(m.grade==null&&/학년|구분/.test(s))m.grade=i;
   else if(m.tel==null&&/연락처|전화|휴대|핸드폰/.test(s))m.tel=i;else if(m.sep==null&&/숙소/.test(s))m.sep=i});return m};
- function parseTable(rs){const h=rs.findIndex(r=>{const m=colMap(r);return m.name!=null&&(m.sex!=null||m.grade!=null)});
+ function parseTable(rs){const h=rs.findIndex(r=>{const m=colMap(r);return m.name!=null&&(m.sex!=null||m.grade!=null||m.tel!=null)});
   const g={};(h<0?rs:rs.slice(0,h)).forEach(r=>r.forEach((c,i)=>{const s=String(c??'').replace(/\s/g,'');const nx=()=>r.slice(i+1).map(x=>String(x??'').trim()).find(x=>x&&!/^(참가\s*인원|남|여|계|=)/.test(x));
    if(s==='단체명'||s==='교회명')g.name=g.name||nx();else if(s==='대표자')g.rep=g.rep||nx();else if(s==='연락처'&&!g.tel)g.tel=nx()}));
   if(h<0)return{g,list:null};const m=colMap(rs[h]);
@@ -1173,19 +1176,23 @@ document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()
    const rawSex=String(r[m.sex]??'').trim(),rawGrade=String(r[m.grade]??'').trim(),rawSep=m.sep!=null?String(r[m.sep]??'').trim():'',grade=GRADE(rawGrade);
    const room=staff(grade)?ROOM(rawSep):'';return{name:String(r[m.name]).trim(),sex:SEX(rawSex),grade,tel:m.tel!=null?fmtTel(r[m.tel]):'',room,sep:room==='따로',rawSex,rawGrade}});
   return{g,list}}
- let xlsxP;const loadXLSX=()=>xlsxP||(xlsxP=new Promise((ok,no)=>{if(window.XLSX)return ok(window.XLSX);const s=document.createElement('script');s.src='files/xlsx.mini.min.js';s.onload=()=>ok(window.XLSX);s.onerror=()=>{xlsxP=null;no(new Error('load'))};document.head.append(s)}));
+ let xlsxP;const loadXLSX=()=>xlsxP||(xlsxP=new Promise((ok,no)=>{if(window.XLSX)return ok(window.XLSX);const s=document.createElement('script');s.src='files/xlsx.core.min.js';s.onload=()=>ok(window.XLSX);s.onerror=()=>{xlsxP=null;no(new Error('load'))};document.head.append(s)}));
  $('apfile').addEventListener('change',async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;
-  const lb=e.target.parentElement,txt=lb.lastChild.textContent;lb.lastChild.textContent='읽는 중…';
-  try{const X=await loadXLSX(),wb=X.read(await file.arrayBuffer(),{type:'array'});
+  const lb=e.target.parentElement,txt=lb.lastChild.textContent,fm=$('apfmsg');lb.lastChild.textContent='읽는 중…';
+  const say=(m,bad)=>{fm.textContent=m;fm.classList.toggle('bad',!!bad);fm.hidden=false};
+  try{if(/\.(hwp|hwpx|docx?|pdf)$/i.test(file.name)){say('엑셀 파일(.xlsx·.xls)만 올릴 수 있어요. 한글·워드 명단은 PC에서 표를 복사해 입력표에 붙여 넣어 주세요.',1);return}
+   let X;try{X=await loadXLSX()}catch(x){say('엑셀 읽기 기능을 불러오지 못했어요. 인터넷 연결을 확인하고 다시 올려 주세요.',1);return}
+   const wb=X.read(await file.arrayBuffer(),{type:'array'});
    let best=null;for(const n of wb.SheetNames){const r=parseTable(X.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:false,defval:''}));if(r.list&&(!best||r.list.length>best.list.length))best=r}
-   if(!best||!best.list.length){fail('원서에서 참가자를 찾지 못했어요. 페이지에서 받은 엑셀 원서 양식인지 확인해 주세요.');return}
+   if(!best){say('파일에서 ‘이름’ 머리글이 있는 줄을 찾지 못했어요. 페이지에서 받은 엑셀 원서를 쓰시거나, 첫 줄에 ‘이름 · 성별 · 학년 · 연락처’ 머리글을 넣어 주세요.',1);return}
+   if(!best.list.length){say('머리글은 찾았지만 그 아래에 적힌 이름이 없어요. 이름 칸이 채워졌는지 확인해 주세요.',1);return}
    err.hidden=true;fillGroup(best.g);
    const keep=rows().filter(filled).map(clean),all=keep.concat(best.list),take=all.slice(0,MAX);
-   checking=true;setRows(take);changed();const r=recount();
-   show(`${Math.min(best.list.length,MAX-keep.length)}명을 불러왔어요`+(keep.length?` (기존 ${keep.length}명 뒤에 이어 붙임)`:'')+(r.issues?` · 확인 필요 ${r.issues}명`:''));
-   if(all.length>MAX)fail(`한 번에 ${MAX}명까지 접수할 수 있어서 ${all.length-MAX}명은 빠졌어요. 나눠서 접수해 주세요.`);
+   checking=true;setRows(take);changed();const r=recount(),got=Math.min(best.list.length,MAX-keep.length);
+   say(`${file.name}에서 ${got}명을 불러왔어요`+(keep.length?` (기존 ${keep.length}명 뒤에 이어 붙임)`:'')+(r.issues?`. 아래에서 확인이 필요한 ${r.issues}명을 채워 주세요.`:'. 아래 명단을 확인해 주세요.'));
+   if(all.length>MAX)say(`한 번에 ${MAX}명까지 접수할 수 있어서 ${all.length-MAX}명은 빠졌어요. 나눠서 접수해 주세요.`,1);
    (r.issues?miss:$('apcnt')).scrollIntoView({block:'start',behavior:'smooth'})}
-  catch(x){fail('파일을 읽지 못했어요. 엑셀(.xlsx) 파일인지 확인해 주세요.')}
+  catch(x){say('파일을 읽지 못했어요. 엑셀 파일이 맞는지, 암호가 걸려 있지 않은지 확인해 주세요.',1)}
   finally{lb.lastChild.textContent=txt}});
 
  /* 처음 열 때 */
