@@ -211,6 +211,40 @@ p{margin:0 0 10px}
 .apdone dt{color:var(--sub);font-size:14px}.apdone dd{margin:0;font-weight:700}
 .apdone .next{margin:0 0 8px}.apdone .acct{margin:0 0 10px;text-align:left}
 .apdone .tip{font-size:13.5px;color:var(--sub);margin:0 0 14px}
+.who{background:var(--cream);border:1px solid var(--line);border-radius:16px;padding:18px 16px;text-align:center}
+.who .q{font-size:18px;margin:0 0 14px}
+.whob{display:grid;gap:8px}
+.nope{background:#fbf1e3;border:1.5px solid var(--tan);border-radius:16px;padding:16px}
+.nope b{display:block;font-size:17px;margin-bottom:6px}.nope p{margin:0 0 8px;font-size:15px;color:var(--sub)}
+.linkb{border:0;background:none;padding:6px 0;font:700 14px "Paperlogy",sans-serif;color:var(--red);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.bulk{border:1.5px dashed var(--tan);border-radius:16px;padding:14px;margin-bottom:22px;background:#fffaf2}
+.bulk>b{display:block;font-size:16px}.bulk>p{margin:4px 0 10px;font-size:14px;color:var(--sub)}
+.bulkb{display:flex;flex-wrap:wrap;gap:8px}
+.fileb{position:relative;overflow:hidden}.fileb input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}
+.fileb:focus-within{box-shadow:0 0 0 3px rgba(211,154,94,.45)}
+.pastebox{margin-top:12px}
+.pastebox textarea{width:100%;box-sizing:border-box;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font:500 15px/1.6 "Paperlogy",sans-serif;color:var(--brown);background:#fff;resize:vertical;margin-bottom:8px}
+.pastebox textarea:focus{outline:0;border-color:var(--tan);box-shadow:0 0 0 3px rgba(211,154,94,.25)}
+.pltools{display:flex;justify-content:flex-end;gap:14px;margin:-6px 0 6px}
+.miss{display:flex;flex-wrap:wrap;align-items:center;gap:6px;background:#f7e9e6;border-radius:12px;padding:10px 12px;margin-bottom:10px}
+.miss span{font-weight:700;color:var(--red);font-size:14px;margin-right:4px}
+.miss button{border:1.5px solid var(--red);background:#fff;color:var(--red);border-radius:999px;padding:4px 11px;font:700 13.5px "Paperlogy",sans-serif;cursor:pointer}
+.f.need input,.f.need select,.f.need .seg i{border-color:var(--red);background:#fff7f5}
+.thead{display:none}
+.dupw{background:#fbe3dc;color:var(--red);border-radius:12px;padding:10px 14px;font-weight:700;font-size:14.5px;text-align:left;margin:0 0 12px}
+.apdone .payer{font-size:14.5px;margin:0 0 12px}.apdone .payer b{color:var(--red)}
+.after2{text-align:left;margin:0 0 16px;padding:12px 14px 12px 30px;background:var(--cream);border-radius:12px;font-size:14px;color:var(--sub);line-height:1.6}
+/* 촘촘한 표 보기 */
+.plist.compact{gap:0;border:1.5px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.plist.compact .pr{display:grid;grid-template-columns:26px minmax(0,1fr) 96px 40px;grid-template-areas:"no fn fs rm" ". fg ft ft" ". sw sw sw";gap:6px 8px;align-items:center;border:0;border-top:1px solid var(--line);border-radius:0;padding:8px 10px;animation:none}
+.plist.compact .pr:first-child{border-top:0}
+.plist.compact .prh,.plist.compact .two{display:contents}
+.plist.compact .no{grid-area:no;font-size:13px;color:var(--sub);text-align:center}
+.plist.compact .rm{grid-area:rm;font-size:12px}
+.plist.compact .fn{grid-area:fn}.plist.compact .fs{grid-area:fs}.plist.compact .fg{grid-area:fg}.plist.compact .ft{grid-area:ft}.plist.compact .sepw{grid-area:sw;margin:0;font-size:13.5px}
+.plist.compact .f{margin:0}.plist.compact .f>span{display:none}
+.plist.compact .f input,.plist.compact .f select,.plist.compact .seg i{min-height:38px;font-size:15px;border-radius:8px}
+.plist.compact .seg{gap:4px}
 /* programs */
 .prog-list{display:grid;gap:12px}
 .pg{border:1px solid var(--line);border-radius:16px;background:var(--cream);overflow:hidden}
@@ -409,10 +443,15 @@ h2{font-size:36px}
 #apply>.steps{grid-column:2;grid-row:1/span 8}
 #apply>.note{grid-column:2}
 /* 타임테이블: 3일 나란히 */
+#online .who{max-width:560px;margin:0 auto}#online .whob{grid-template-columns:1fr 1fr}
+#online .nope{max-width:640px;margin:0 auto}
+form.compact .thead{display:grid;grid-template-columns:30px minmax(0,1.3fr) 104px minmax(0,1fr) minmax(0,1.3fr) 44px;gap:8px;padding:0 12px 6px;font-size:13px;font-weight:700;color:var(--sub)}
+.plist.compact .pr{grid-template-columns:30px minmax(0,1.3fr) 104px minmax(0,1fr) minmax(0,1.3fr) 44px;grid-template-areas:"no fn fs fg ft rm" ". sw sw sw sw sw";padding:6px 12px}
+#online form>.bulk,#online form>.pltools,#online form>.miss,#online form>.thead{grid-column:2}
 #online{padding:44px 48px}
 #online form{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);column-gap:28px;align-items:start}
 #online form>*{grid-column:2}
-#online .grp{grid-column:1;grid-row:1/span 8;position:sticky;top:96px;align-self:start;margin-bottom:0}
+#online .grp{grid-column:1;grid-row:1/span 14;position:sticky;top:96px;align-self:start;margin-bottom:0}
 #online .grp .two{grid-template-columns:1fr}
 .pr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:10px;padding:12px 16px 2px}
 .pr>.prh,.pr>.sepw{grid-column:1/-1}
@@ -561,10 +600,10 @@ footer{grid-column:1/-1}
 </div>
 <div class="period"><span>선입회 기간</span><b class="tnum">2026.12.21(월) – 2027.1.3(주일)</b></div>
 <ol class="steps">
-<li><div><b>입회원서 작성하기</b><p>이 페이지에서 바로 작성해 접수하거나, 엑셀 원서를 받아 작성해 주세요. 엑셀 원서는 카카오톡 채널 ‘전라SFC중고생대회’에서도 받을 수 있어요.</p><div class="dl"><a class="btn r sm" href="#online">온라인으로 작성하기</a> <a class="btn sm" id="dlbtn" href="files/apply-2027.xlsx" download="2027_전라권역SFC_겨울_중고생대회_사무입회원서.xlsx">입회원서 다운로드 (엑셀)</a></div></div></li>
-<li><div><b>엑셀 원서는 메일로 보내기</b><p>엑셀 원서로 작성하셨다면 아래 주소로 보내주세요. 온라인으로 접수하셨다면 이 단계는 건너뛰세요.</p>
+<li><div><b>입회원서 작성하기</b><p>교회 대표자가 이 페이지에서 바로 접수해 주세요. 인원이 많으면 엑셀 원서를 작성해 올리거나 명단을 붙여 넣을 수 있어요. 엑셀 원서는 카카오톡 채널 ‘전라SFC중고생대회’에서도 받을 수 있어요.</p><div class="dl"><a class="btn r sm" href="#online">온라인으로 작성하기</a> <a class="btn sm" id="dlbtn" href="files/apply-2027.xlsx" download="2027_전라권역SFC_겨울_중고생대회_사무입회원서.xlsx">입회원서 다운로드 (엑셀)</a></div></div></li>
+<li><div><b>온라인 접수가 어려울 때만 메일로</b><p>온라인으로 접수하셨다면 이 단계는 건너뛰세요. 페이지 접수가 어려울 때만 엑셀 원서를 아래 주소로 보내주세요.</p>
 <div class="acct"><div><small>이메일</small><b>dmsdud3454@gmail.com</b></div><button class="btn sm copy" type="button" data-copy="dmsdud3454@gmail.com" data-msg="이메일 주소를 복사했어요">복사</button></div></div></li>
-<li><div><b>선입금 입금하기</b><p>선입금(1인 5만원)을 입회 인원수에 맞춰 입금해 주세요. 나머지 금액은 당일에 입금하시면 됩니다.</p>
+<li><div><b>선입금 입금하기</b><p>선입금(1인 5만원)을 입회 인원수에 맞춰 <strong>교회명으로 한 번에</strong> 입금해 주세요. 나머지 금액은 당일에 입금하시면 됩니다.</p>
 <div class="acct"><div><small>광주은행 · 예금주 고은영</small><b>1121-024-645778</b></div><button class="btn sm copy" type="button" data-copy="1121024645778" data-msg="계좌번호를 복사했어요">복사</button></div></div></li>
 </ol>
 <p class="note">명단과 선입금을 모두 보내주셔야 선입회가 완료됩니다.</p>
@@ -573,8 +612,17 @@ footer{grid-column:1/-1}
 <section id="online" class="apf">
 <div class="kick"><svg viewBox="0 0 24 24"><use href="#hs"/></svg>교회별로 한 번에</div>
 <h2 class="d"><em>온라인</em> 입회원서</h2>
-<p class="lead">온라인 입회는 교회 단위로만 받아요. 참가자를 한 번에 적고 아래 ‘접수하기’를 눌러 주세요.</p>
-<form id="apform" novalidate>
+<p class="lead">온라인 입회는 교회 단위로만 받아요. 교회 대표자가 참가자를 한 번에 적어 접수해 주세요.</p>
+<div class="who" id="apwho">
+<p class="q d">교회 대표자(인솔 교사·교역자)이신가요?</p>
+<div class="whob"><button type="button" class="btn r" id="apyes">네, 교회 대표자예요</button><button type="button" class="btn w" id="apno">아니요, 학생·교사예요</button></div>
+</div>
+<div class="nope" id="apnope" hidden>
+<b class="d">교회 선생님께 먼저 말씀드려 주세요</b>
+<p>입회는 교회에서 한 번에 접수해요. 참가하고 싶다면 우리 교회 중고등부 선생님이나 교역자께 이름을 전해 주세요. 따로 접수하시면 명단이 두 번 들어갈 수 있어요.</p>
+<button type="button" class="linkb" id="apback">제가 교회 대표자예요</button>
+</div>
+<form id="apform" novalidate hidden>
 <fieldset class="grp"><legend>단체 정보</legend>
 <label class="f"><span>교회명</span><input name="gname" autocomplete="organization" maxlength="60" required placeholder="예: 전남동부교회"></label>
 <div class="two">
@@ -582,10 +630,25 @@ footer{grid-column:1/-1}
 <label class="f"><span>대표 연락처</span><input name="gtel" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" required placeholder="010-0000-0000"></label>
 </div>
 </fieldset>
+<div class="bulk">
+<b class="d">인원이 많다면 한꺼번에 불러오세요</b>
+<p>엑셀 원서를 그대로 올리거나, 교회 명단을 복사해 붙여 넣으면 아래 참가자 칸이 채워져요.</p>
+<div class="bulkb">
+<label class="btn sm fileb"><input type="file" id="apfile" accept=".xlsx,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel">엑셀 원서 올리기</label>
+<button type="button" class="btn sm t" id="appaste">표 붙여넣기</button>
+</div>
+<div class="pastebox" id="appastebox" hidden>
+<textarea id="appastetxt" rows="6" spellcheck="false" placeholder="엑셀·구글 시트에서 ‘이름 · 성별 · 학년 · 연락처’ 칸을 복사해 붙여 넣으세요.&#10;예) 김하나   여   중1   010-1111-2222&#10;    이선생   남   교사"></textarea>
+<div class="bulkb"><button type="button" class="btn sm r" id="appastego">불러오기</button><button type="button" class="btn sm w" id="appasteno">닫기</button></div>
+</div>
+</div>
 <div class="plhead"><b class="d">참가자</b><span class="cnt" id="apcnt" aria-live="polite">남 0 · 여 0 · 계 0명</span></div>
+<div class="pltools"><button type="button" class="linkb" id="apview">표로 보기</button><button type="button" class="linkb" id="apclear">모두 지우기</button></div>
+<div class="miss" id="apmiss" hidden></div>
+<div class="thead" aria-hidden="true"><span></span><span>이름</span><span>성별</span><span>구분</span><span>연락처</span><span></span></div>
 <ol class="plist" id="plist"></ol>
 <button type="button" class="btn w addp" id="addp">+ 한 명 추가</button>
-<label class="agree"><input type="checkbox" name="agree" required><span><b>개인정보 수집·이용에 동의합니다.</b> 수집 항목: 이름, 성별, 학년, 연락처, 소속 교회 · 목적: 대회 입회 처리, 숙소 배정, 연락 · 보유 기간: 대회 종료 후 지체 없이 파기</span></label>
+<label class="agree"><input type="checkbox" name="agree" required><span><b>참가자 본인(만 14세 미만은 보호자)에게 개인정보 수집·이용 동의를 받았음을 확인합니다.</b> 수집 항목: 이름, 성별, 학년, 연락처, 소속 교회 · 목적: 대회 입회 처리, 숙소 배정, 연락 · 보유 기간: 대회 종료 후 지체 없이 파기</span></label>
 <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 <div class="apsum" id="apsum"></div>
 <button type="submit" class="btn r big" id="apsubmit">접수하기</button>
@@ -595,21 +658,27 @@ footer{grid-column:1/-1}
 <div class="okmark" aria-hidden="true">✓</div>
 <h3 class="d">접수되었어요</h3>
 <p class="no">접수번호 <b id="dn-id"></b></p>
+<p class="dupw" id="dn-dup" hidden></p>
 <dl id="dn-list"></dl>
 <p class="next">이제 선입금 <b id="dn-fee"></b>을 아래 계좌로 입금해 주시면 선입회가 끝나요.</p>
 <div class="acct"><div><small>광주은행 · 예금주 고은영</small><b>1121-024-645778</b></div><button class="btn sm copy" type="button" data-copy="1121024645778" data-msg="계좌번호를 복사했어요">복사</button></div>
-<p class="tip">이 화면을 캡처해 두시면 문의하실 때 편해요.</p>
-<button type="button" class="btn w" id="apagain">다른 단체 접수하기</button>
+<p class="payer">입금자명은 <b id="dn-payer"></b>(으)로, 교회에서 한 번에 입금해 주세요.</p>
+<ul class="after2">
+<li>인원이 늘었다면 추가된 사람만 다시 접수하시면 돼요. 같은 교회 명단에 이어서 들어가요.</li>
+<li>이름을 고치거나 취소할 때는 접수번호와 함께 담당자에게 연락해 주세요.</li>
+<li>이 화면을 캡처해 두시면 문의하실 때 편해요.</li>
+</ul>
+<button type="button" class="btn w" id="apagain">다른 교회 접수하기</button>
 </div>
 <template id="ptpl"><li class="pr">
 <div class="prh"><span class="no d"></span><button type="button" class="rm" aria-label="이 참가자 지우기">삭제</button></div>
 <div class="two">
-<label class="f"><span>이름</span><input data-k="name" maxlength="30" autocomplete="off" required></label>
-<div class="f"><span>성별</span><div class="seg" role="radiogroup"><label><input type="radio" data-k="sex" value="남"><i>남</i></label><label><input type="radio" data-k="sex" value="여"><i>여</i></label></div></div>
+<label class="f fn"><span>이름</span><input data-k="name" maxlength="30" autocomplete="off" required></label>
+<div class="f fs"><span>성별</span><div class="seg" role="radiogroup"><label><input type="radio" data-k="sex" value="남"><i>남</i></label><label><input type="radio" data-k="sex" value="여"><i>여</i></label></div></div>
 </div>
 <div class="two">
-<label class="f"><span>구분</span><select data-k="grade" required><option value="">선택</option><optgroup label="중학생"><option>중1</option><option>중2</option><option>중3</option></optgroup><optgroup label="고등학생"><option>고1</option><option>고2</option><option>고3</option></optgroup><option>예비대학생</option><optgroup label="교사·교역자"><option>교사</option><option>교역자</option></optgroup></select></label>
-<label class="f"><span>연락처</span><input data-k="tel" type="tel" inputmode="numeric" maxlength="13" autocomplete="off" placeholder="없으면 보호자 번호"></label>
+<label class="f fg"><span>구분</span><select data-k="grade" required><option value="">선택</option><optgroup label="중학생"><option>중1</option><option>중2</option><option>중3</option></optgroup><optgroup label="고등학생"><option>고1</option><option>고2</option><option>고3</option></optgroup><option>예비대학생</option><optgroup label="교사·교역자"><option>교사</option><option>교역자</option></optgroup></select></label>
+<label class="f ft"><span>연락처</span><input data-k="tel" type="tel" inputmode="numeric" maxlength="13" autocomplete="off" placeholder="없으면 보호자 번호"></label>
 </div>
 <label class="ck sepw" hidden><input type="checkbox" data-k="sep"><span>운동원과 방을 따로 쓰기 원해요</span></label>
 </li></template>
@@ -872,59 +941,144 @@ document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()
 
 /* 온라인 입회원서 → Apps Script */
 {const ENDPOINT='https://script.google.com/macros/s/AKfycbyul4zGJNV7h-dkfbeSY_BgMnUGQ7c5GDDjX2ewqbfQGnLCWm2Qku0t4pKkHKS9Banl/exec';
- const f=document.getElementById('apform'),pl=document.getElementById('plist'),tpl=document.getElementById('ptpl'),
-  cnt=document.getElementById('apcnt'),sum=document.getElementById('apsum'),err=document.getElementById('aperr'),
-  sub=document.getElementById('apsubmit'),done=document.getElementById('apdone'),KEY='w27-apply-draft';
- let uid=0;
- const fmtTel=v=>{const n=v.replace(/\D/g,'').slice(0,11);return n.length<4?n:n.length<8?n.slice(0,3)+'-'+n.slice(3):n.slice(0,3)+'-'+n.slice(3,n.length===10?6:7)+'-'+n.slice(n.length===10?6:7)};
- const rowData=li=>{const o={};li.querySelectorAll('[data-k]').forEach(i=>{const k=i.dataset.k;if(i.type==='radio'){if(i.checked)o[k]=i.value}else if(i.type==='checkbox')o[k]=i.checked;else o[k]=i.value.trim()});o.sex=o.sex||'';return o};
+ const $=id=>document.getElementById(id);
+ const f=$('apform'),pl=$('plist'),tpl=$('ptpl'),cnt=$('apcnt'),sum=$('apsum'),err=$('aperr'),miss=$('apmiss'),
+  sub=$('apsubmit'),done=$('apdone'),who=$('apwho'),nope=$('apnope'),KEY='w27-apply-draft',GKEY='w27-apply-rep',MAX=150;
+ let uid=0,checking=false,compactSet=null;
+ const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+
+ /* 표기 맞추기 */
+ const digits=v=>String(v??'').replace(/\D/g,'');
+ const fmtTel=v=>{let n=digits(v).slice(0,11);if(n.length===10&&n[0]==='1')n='0'+n;return n.length<4?n:n.length<8?n.slice(0,3)+'-'+n.slice(3):n.slice(0,3)+'-'+n.slice(3,n.length===10?6:7)+'-'+n.slice(n.length===10?6:7)};
+ const normSex=v=>{const s=String(v??'').trim().toLowerCase();if(/^(남|남자|남성|m|male|boy)$/.test(s))return'남';if(/^(여|여자|여성|f|female|girl)$/.test(s))return'여';return''};
+ const normGrade=v=>{const s=String(v??'').replace(/\s/g,'');if(!s)return'';
+  const num={'1':'중1','2':'중2','3':'중3','4':'고1','5':'고2','6':'고3','7':'예비대학생'};if(num[s])return num[s];
+  let m=s.match(/^중(?:학교|학생)?([123])/);if(m)return'중'+m[1];m=s.match(/^고(?:등학교|등학생)?([123])/);if(m)return'고'+m[1];
+  if(/예비|대학|졸업|새내기|신입생/.test(s))return'예비대학생';if(/교역자|전도사|목사|간사|사모/.test(s))return'교역자';if(/교사|선생|부장|부감|교감/.test(s))return'교사';return''};
+ const isGradeTok=v=>normGrade(v)!==''&&!/^\d{5,}$/.test(String(v).trim());
+
+ /* 참가자 줄 */
+ const rowData=li=>{const o={sex:''};li.querySelectorAll('[data-k]').forEach(i=>{const k=i.dataset.k;if(i.type==='radio'){if(i.checked)o[k]=i.value}else if(i.type==='checkbox')o[k]=i.checked;else o[k]=i.value.trim()});return o};
+ const filled=d=>!!(d.name||d.sex||d.grade||d.tel);
  const staff=g=>g==='교사'||g==='교역자';
- function renum(){[...pl.children].forEach((li,i)=>{li.querySelector('.no').textContent=(i+1)+'번째 참가자';li.querySelector('.rm').hidden=pl.children.length===1});recount()}
- function recount(){let m=0,w=0,n=0;[...pl.children].forEach(li=>{const d=rowData(li);if(d.name||d.sex||d.grade)n++;if(d.sex==='남')m++;if(d.sex==='여')w++});
-  cnt.textContent=`남 ${m} · 여 ${w} · 계 ${n}명`;sum.innerHTML=n?`선입금 합계 <b>${(n*5).toLocaleString()}만원</b> (1인 5만원)`:'';}
+ function setCompact(on){pl.classList.toggle('compact',on);f.classList.toggle('compact',on);$('apview').textContent=on?'카드로 보기':'표로 보기'}
+ function renum(){const n=pl.children.length;[...pl.children].forEach((li,i)=>{li.querySelector('.no').textContent=pl.classList.contains('compact')?(i+1):(i+1)+'번째 참가자';li.querySelector('.rm').hidden=n===1});
+  if(compactSet===null)setCompact(n>=10);recount()}
+ function recount(){let m=0,w=0,n=0;const lack={name:[],sex:[],grade:[]};
+  [...pl.children].forEach((li,i)=>{const d=rowData(li);const on=filled(d);if(on)n++;if(d.sex==='남')m++;if(d.sex==='여')w++;
+   const show=on&&checking;li.querySelector('.fn').classList.toggle('need',show&&!d.name);li.querySelector('.fs').classList.toggle('need',show&&!d.sex);li.querySelector('.fg').classList.toggle('need',show&&!d.grade);
+   if(on){if(!d.name)lack.name.push(li);if(!d.sex)lack.sex.push(li);if(!d.grade)lack.grade.push(li)}});
+  cnt.textContent=`남 ${m} · 여 ${w} · 계 ${n}명`;
+  sum.innerHTML=n?`선입금 합계 <b>${(n*5).toLocaleString()}만원</b> (1인 5만원)`:'';
+  const items=[['name','이름'],['sex','성별'],['grade','구분']].filter(([k])=>lack[k].length);
+  miss.hidden=!(checking&&items.length);miss.innerHTML='';
+  if(!miss.hidden){const t=document.createElement('span');t.textContent='확인이 필요해요';miss.append(t);
+   items.forEach(([k,l])=>{const b=document.createElement('button');b.type='button';b.textContent=`${l} 빠짐 ${lack[k].length}명`;
+    b.addEventListener('click',()=>{const li=lack[k][0];li.scrollIntoView({block:'center',behavior:'smooth'});(li.querySelector(k==='sex'?'input[type=radio]':`[data-k=${k}]`)).focus({preventScroll:true})});miss.append(b)})}
+  return{n,m,w,lack}}
  function addRow(d={},focus){const li=tpl.content.firstElementChild.cloneNode(true),id='p'+(++uid);
   li.querySelectorAll('input[type=radio]').forEach(r=>r.name=id+'sex');
-  Object.entries(d).forEach(([k,v])=>li.querySelectorAll(`[data-k="${k}"]`).forEach(i=>{if(i.type==='radio')i.checked=i.value===v;else if(i.type==='checkbox')i.checked=!!v;else i.value=v}));
+  Object.entries(d).forEach(([k,v])=>li.querySelectorAll(`[data-k="${k}"]`).forEach(i=>{if(i.type==='radio')i.checked=i.value===v;else if(i.type==='checkbox')i.checked=!!v;else i.value=v??''}));
   const g=li.querySelector('[data-k=grade]'),sw=li.querySelector('.sepw');
-  const sync=()=>{sw.hidden=!staff(g.value);if(sw.hidden)sw.querySelector('input').checked=false};sync();
-  g.addEventListener('change',sync);
-  li.querySelector('.rm').addEventListener('click',()=>{li.remove();renum();save()});
-  pl.appendChild(li);renum();if(focus)li.querySelector('[data-k=name]').focus();return li}
+  const sync=()=>{sw.hidden=!staff(g.value);if(sw.hidden)sw.querySelector('input').checked=false};sync();g.addEventListener('change',sync);
+  li.querySelector('.rm').addEventListener('click',()=>{li.remove();if(!pl.children.length)addRow();renum();save()});
+  pl.appendChild(li);if(focus)li.querySelector('[data-k=name]').focus();return li}
  function collect(){return{group:{name:f.gname.value.trim(),rep:f.grep.value.trim(),tel:f.gtel.value.trim()},people:[...pl.children].map(rowData),agree:f.agree.checked,website:f.website.value}}
- function save(){try{const d=collect();delete d.website;localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}}
- function load(){try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}}
- f.addEventListener('input',e=>{if(e.target.type==='tel')e.target.value=fmtTel(e.target.value);e.target.classList.remove('bad');e.target.closest('.seg')?.classList.remove('bad');recount();save()});
+ let saveT;function save(){clearTimeout(saveT);saveT=setTimeout(()=>{const d=collect();delete d.website;delete d.agree;store.set(KEY,JSON.stringify(d))},300)}
+ function load(){try{return JSON.parse(store.get(KEY)||'null')}catch(e){return null}}
+
+ /* 대표자 확인 */
+ const open=()=>{who.hidden=true;nope.hidden=true;f.hidden=false;store.set(GKEY,'1')};
+ $('apyes').addEventListener('click',()=>{open();f.gname.focus()});
+ $('apno').addEventListener('click',()=>{who.hidden=true;nope.hidden=false});
+ $('apback').addEventListener('click',()=>{open();f.gname.focus()});
+
+ /* 입력 */
+ f.addEventListener('input',e=>{const t=e.target;if(t.type==='tel')t.value=fmtTel(t.value);t.classList.remove('bad');t.closest('.seg')?.classList.remove('bad');recount();save()});
  f.addEventListener('change',()=>{recount();save()});
- document.getElementById('addp').addEventListener('click',()=>{const last=pl.lastElementChild;addRow({},true);save()});
+ $('addp').addEventListener('click',()=>{if(pl.children.length>=MAX)return show(`한 번에 ${MAX}명까지 접수할 수 있어요`);addRow({},true);renum();save()});
+ $('apview').addEventListener('click',()=>{compactSet=!pl.classList.contains('compact');setCompact(compactSet);renum()});
+ const clr=$('apclear');clr.addEventListener('click',()=>{if(!clr.dataset.arm){clr.dataset.arm='1';clr.textContent='한 번 더 누르면 모두 지워져요';clearTimeout(clr._t);clr._t=setTimeout(()=>{delete clr.dataset.arm;clr.textContent='모두 지우기'},3000);return}
+  delete clr.dataset.arm;clr.textContent='모두 지우기';pl.innerHTML='';addRow();checking=false;compactSet=null;renum();save()});
+
+ /* 한꺼번에 불러오기 */
+ function fillGroup(g){if(g.name&&!f.gname.value)f.gname.value=String(g.name).trim();if(g.rep&&!f.grep.value)f.grep.value=String(g.rep).trim();if(g.tel&&!f.gtel.value)f.gtel.value=fmtTel(g.tel)}
+ function importRows(list,from){list=list.filter(p=>p.name||p.sex||p.grade||p.tel);
+  if(!list.length){fail(from==='file'?'원서에서 참가자를 찾지 못했어요. 엑셀 원서 양식이 맞는지 확인해 주세요.':'붙여 넣은 내용에서 참가자를 찾지 못했어요. 한 줄에 한 명씩 붙여 넣어 주세요.');return}
+  err.hidden=true;[...pl.children].forEach(li=>{if(!filled(rowData(li)))li.remove()});
+  const room=MAX-pl.children.length,take=list.slice(0,room);
+  const before=pl.children.length;take.forEach(p=>addRow(p));checking=true;if(compactSet===null&&pl.children.length>=10)setCompact(true);renum();save();
+  const r=recount(),lackN=new Set([...r.lack.name,...r.lack.sex,...r.lack.grade]).size;
+  show(`${take.length}명을 불러왔어요`+(before?` (기존 ${before}명 뒤에 이어 붙임)`:'')+(lackN?` · 확인 필요 ${lackN}명`:''));
+  if(list.length>take.length)fail(`한 번에 ${MAX}명까지 접수할 수 있어서 ${list.length-take.length}명은 빠졌어요. 나눠서 접수해 주세요.`);
+  (lackN?miss:pl).scrollIntoView({block:'start',behavior:'smooth'})}
+ const colMap=row=>{const m={};row.forEach((c,i)=>{const s=String(c??'').replace(/\s/g,'');
+  if(m.name==null&&/이름|성명/.test(s))m.name=i;else if(m.sex==null&&/성별/.test(s))m.sex=i;else if(m.grade==null&&/학년|구분/.test(s))m.grade=i;
+  else if(m.tel==null&&/연락처|전화|휴대|핸드폰/.test(s))m.tel=i;else if(m.sep==null&&/숙소/.test(s))m.sep=i});return m};
+ const fromRow=(r,m)=>{const grade=normGrade(r[m.grade]);return{name:String(r[m.name]??'').trim(),sex:normSex(r[m.sex]),grade,tel:m.tel!=null?fmtTel(r[m.tel]):'',sep:staff(grade)&&m.sep!=null&&String(r[m.sep]).trim()==='0'}};
+ function parseTable(rows){let h=rows.findIndex(r=>{const m=colMap(r);return m.name!=null&&(m.sex!=null||m.grade!=null)});
+  const g={};(h<0?rows:rows.slice(0,h)).forEach(r=>r.forEach((c,i)=>{const s=String(c??'').replace(/\s/g,'');const nx=()=>r.slice(i+1).map(x=>String(x??'').trim()).find(x=>x&&!/^(참가\s*인원|남|여|계|=)/.test(x));
+   if(s==='단체명'||s==='교회명')g.name=g.name||nx();else if(s==='대표자')g.rep=g.rep||nx();else if(s==='연락처'&&!g.tel)g.tel=nx()}));
+  if(h<0)return{g,list:null};const m=colMap(rows[h]);
+  const list=rows.slice(h+1).filter(r=>{const n=String(r[m.name]??'').trim(),a=String(r[0]??'').trim();return n&&a!=='*'&&n!=='홍길동'}).map(r=>fromRow(r,m));return{g,list}}
+ function guessRow(cells){const o={name:'',sex:'',grade:'',tel:'',sep:false};
+  cells.forEach(c=>{const s=String(c).trim();if(!s)return;
+   if(!o.tel&&digits(s).length>=9){o.tel=fmtTel(s);return}
+   if(!o.sex&&normSex(s)){o.sex=normSex(s);return}
+   if(!o.grade&&isGradeTok(s)&&(o.name||!/^[가-힣]{2,4}$/.test(s)||/^(중|고)/.test(s))){o.grade=normGrade(s);return}
+   if(!o.name&&!/^\d+$/.test(s)){o.name=s;return}});
+  return o}
+ function parsePaste(txt){const lines=txt.replace(/\r/g,'').split('\n').filter(l=>l.trim());
+  const rows=lines.map(l=>l.includes('\t')?l.split('\t'):l.trim().split(/\s*[,，]\s*|\s+/));
+  const t=parseTable(rows);if(t.list)return t;return{g:{},list:rows.map(guessRow)}}
+ $('appaste').addEventListener('click',()=>{$('appastebox').hidden=false;$('appastetxt').focus()});
+ $('appasteno').addEventListener('click',()=>{$('appastebox').hidden=true});
+ $('appastego').addEventListener('click',()=>{const t=$('appastetxt').value;if(!t.trim()){$('appastetxt').focus();return}
+  const r=parsePaste(t);fillGroup(r.g);importRows(r.list,'paste');$('appastetxt').value='';$('appastebox').hidden=true});
+ let xlsxP;const loadXLSX=()=>xlsxP||(xlsxP=new Promise((ok,no)=>{if(window.XLSX)return ok(window.XLSX);const s=document.createElement('script');s.src='files/xlsx.mini.min.js';s.onload=()=>ok(window.XLSX);s.onerror=()=>{xlsxP=null;no(new Error('load'))};document.head.append(s)}));
+ $('apfile').addEventListener('change',async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;
+  const lb=e.target.parentElement,txt=lb.lastChild.textContent;lb.lastChild.textContent='읽는 중…';
+  try{const X=await loadXLSX(),wb=X.read(await file.arrayBuffer(),{type:'array'});
+   let best=null;for(const n of wb.SheetNames){const rows=X.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:false,defval:''});const r=parseTable(rows);if(r.list&&(!best||r.list.length>best.list.length))best=r}
+   if(!best){fail('원서에서 ‘이름·성별·학년’ 머리글을 찾지 못했어요. 페이지에서 받은 엑셀 원서 양식을 써 주세요.');return}
+   fillGroup(best.g);importRows(best.list,'file')}
+  catch(x){fail('파일을 읽지 못했어요. 엑셀(.xlsx) 파일인지 확인해 주세요.')}
+  finally{lb.lastChild.textContent=txt}});
+
+ /* 처음 열 때 */
  const d0=load();
- if(d0){f.gname.value=d0.group?.name||'';f.grep.value=d0.group?.rep||'';f.gtel.value=d0.group?.tel||'';(d0.people?.length?d0.people:[{}]).forEach(p=>addRow(p))}else addRow();
- function fail(msg,el){err.textContent=msg;err.hidden=false;if(el){el.scrollIntoView({block:'center',behavior:'smooth'});(el.focus?el:el.querySelector('input'))?.focus({preventScroll:true})}}
+ if(d0){f.gname.value=d0.group?.name||'';f.grep.value=d0.group?.rep||'';f.gtel.value=d0.group?.tel||'';(d0.people?.filter(filled).length?d0.people.filter(filled):[{}]).forEach(p=>addRow(p))}else addRow();
+ renum();if(store.get(GKEY)||(d0&&(d0.group?.name||d0.people?.some(filled))))open();
+
+ /* 접수 */
+ function fail(msg,el){err.textContent=msg;err.hidden=false;if(el){el.scrollIntoView({block:'center',behavior:'smooth'});(el.matches?.('input,select')?el:el.querySelector('input,select'))?.focus({preventScroll:true})}else err.scrollIntoView({block:'nearest',behavior:'smooth'})}
  f.addEventListener('submit',async e=>{e.preventDefault();err.hidden=true;f.querySelectorAll('.bad').forEach(x=>x.classList.remove('bad'));
   for(const [el,msg] of [[f.gname,'교회명을 적어 주세요.'],[f.grep,'대표자를 적어 주세요.']])if(!el.value.trim()){el.classList.add('bad');return fail(msg,el)}
-  if(f.gtel.value.replace(/\D/g,'').length<9){f.gtel.classList.add('bad');return fail('대표 연락처를 확인해 주세요.',f.gtel)}
-  const lis=[...pl.children].filter(li=>{const d=rowData(li);return d.name||d.sex||d.grade||d.tel});
+  if(digits(f.gtel.value).length<9){f.gtel.classList.add('bad');return fail('대표 연락처를 확인해 주세요.',f.gtel)}
+  const lis=[...pl.children].filter(li=>filled(rowData(li)));
   if(!lis.length){const n=pl.querySelector('[data-k=name]');n.classList.add('bad');return fail('참가자를 한 명 이상 적어 주세요.',n)}
-  for(const [i,li] of lis.entries()){const d=rowData(li),k=[...pl.children].indexOf(li)+1;
-   if(!d.name){const x=li.querySelector('[data-k=name]');x.classList.add('bad');return fail(`${k}번째 참가자의 이름을 적어 주세요.`,x)}
-   if(!d.sex){const x=li.querySelector('.seg');x.classList.add('bad');return fail(`${d.name}님의 성별을 골라 주세요.`,x)}
-   if(!d.grade){const x=li.querySelector('[data-k=grade]');x.classList.add('bad');return fail(`${d.name}님의 구분(학년)을 골라 주세요.`,x)}}
-  if(!f.agree.checked){return fail('개인정보 수집·이용에 동의해 주세요.',f.agree.closest('.agree'))}
-  if(!ENDPOINT)return fail('온라인 접수 준비 중이에요. 잠시 뒤 다시 시도하시거나, 엑셀 원서로 접수해 주세요.');
+  checking=true;const r=recount();
+  const bad=new Set([...r.lack.name,...r.lack.sex,...r.lack.grade]);
+  if(bad.size){const li=[...pl.children].find(x=>bad.has(x)),k=[...pl.children].indexOf(li)+1,d=rowData(li);
+   const what=!d.name?'이름':!d.sex?'성별':'구분(학년)';return fail(`빠진 칸이 있는 참가자가 ${bad.size}명 있어요. ${d.name||k+'번째 참가자'}님의 ${what}부터 채워 주세요.`,li.querySelector(!d.name?'[data-k=name]':!d.sex?'.seg':'[data-k=grade]'))}
+  if(lis.length>MAX)return fail(`한 번에 ${MAX}명까지 접수할 수 있어요. 나눠서 접수해 주세요.`);
+  if(!f.agree.checked)return fail('개인정보 수집·이용 동의 확인에 체크해 주세요.',f.agree.closest('.agree'));
+  if(!ENDPOINT||ENDPOINT.startsWith('__'))return fail('온라인 접수 준비 중이에요. 잠시 뒤 다시 시도하시거나, 엑셀 원서로 접수해 주세요.');
   const body=collect();body.people=lis.map(rowData);
   sub.disabled=true;sub.textContent='접수하는 중…';
-  try{const r=await fetch(ENDPOINT,{method:'POST',body:JSON.stringify(body)});const j=await r.json();
-   if(!j.ok){const m={closed:'선입회 기간이 끝나 온라인 접수가 마감되었어요. 당일 입회로 와 주세요.',too_many:'한 번에 150명까지 접수할 수 있어요. 나눠서 접수해 주세요.',agree:'개인정보 수집·이용에 동의해 주세요.'};
+  try{const res=await fetch(ENDPOINT,{method:'POST',body:JSON.stringify(body)});const j=await res.json();
+   if(!j.ok){const m={closed:'선입회 기간이 끝나 온라인 접수가 마감되었어요. 당일 입회로 와 주세요.',too_many:`한 번에 ${MAX}명까지 접수할 수 있어요. 나눠서 접수해 주세요.`,agree:'개인정보 수집·이용 동의 확인에 체크해 주세요.'};
     throw new Error(m[j.error]||'입력 내용을 다시 확인해 주세요.')}
-   const n=body.people.length,m=body.people.filter(p=>p.sex==='남').length;
-   document.getElementById('dn-id').textContent=j.id;
-   const dl=document.getElementById('dn-list');dl.innerHTML='';
-   [['교회',body.group.name],['대표자',body.group.rep+' · '+body.group.tel],['인원',`남 ${m} · 여 ${n-m} · 계 ${n}명`],['명단',body.people.map(p=>p.name).join(', ')]].forEach(([a,b])=>{const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=a;dd.textContent=b;dl.append(dt,dd)});
-   document.getElementById('dn-fee').textContent=(n*5)+'만원';
-   try{localStorage.removeItem(KEY)}catch(e){}
-   f.hidden=true;done.hidden=false;done.scrollIntoView({block:'start',behavior:'smooth'});
-  }catch(x){fail(x.message&&!/fetch|network|JSON/i.test(x.message)?x.message:'접수가 전송되지 않았어요. 인터넷 연결을 확인하고 다시 눌러 주세요. 계속 안 되면 엑셀 원서로 접수해 주세요.')}
+   const n=body.people.length,m=body.people.filter(p=>p.sex==='남').length,church=j.group||body.group.name;
+   $('dn-id').textContent=j.id;
+   const dl=$('dn-list');dl.innerHTML='';
+   [['교회',church],['대표자',body.group.rep+' · '+body.group.tel],['인원',`남 ${m} · 여 ${n-m} · 계 ${n}명`],['명단',body.people.map(p=>p.name).join(', ')]].forEach(([a,b])=>{const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=a;dd.textContent=b;dl.append(dt,dd)});
+   const dup=$('dn-dup');dup.hidden=!(j.dups&&j.dups.length);if(!dup.hidden)dup.textContent=`같은 교회에 이미 접수된 이름이 있어요: ${j.dups.join(', ')}. 같은 사람이라면 담당자에게 알려 주세요.`;
+   $('dn-fee').textContent=(n*5)+'만원';$('dn-payer').textContent=church;
+   store.del(KEY);f.hidden=true;done.hidden=false;done.scrollIntoView({block:'start',behavior:'smooth'});
+  }catch(x){fail(x.message&&!/fetch|network|JSON|Load failed/i.test(x.message)?x.message:'접수가 전송되지 않았어요. 인터넷 연결을 확인하고 다시 눌러 주세요. 계속 안 되면 엑셀 원서로 접수해 주세요.')}
   finally{sub.disabled=false;sub.textContent='접수하기'}});
- document.getElementById('apagain').addEventListener('click',()=>{f.reset();pl.innerHTML='';addRow();done.hidden=true;f.hidden=false;f.scrollIntoView({block:'start'})});
+ $('apagain').addEventListener('click',()=>{f.reset();pl.innerHTML='';checking=false;compactSet=null;addRow();renum();done.hidden=true;f.hidden=false;f.scrollIntoView({block:'start'})});
 }
 }
 </script>
