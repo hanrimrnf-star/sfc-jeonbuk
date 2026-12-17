@@ -391,6 +391,9 @@ body.gated{overflow:hidden}
 .smap .lb.s{font-size:34px}
 .smap .lbm{font:700 34px "GmarketSans",sans-serif;fill:#4a1c0f}
 .smap .route{fill:none;stroke:#d39a5e;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;opacity:.95}
+.smap .ws circle{fill:#a82424;stroke:#fff;stroke-width:5;paint-order:stroke}
+.smap .ws path{fill:none;stroke:#fff;stroke-width:13;stroke-linecap:round;stroke-linejoin:round}
+.smap .ws path+path{stroke:#a82424;stroke-width:6}
 .smap .trail{fill:none;stroke:#fff;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 16}
 .smap .ring{fill:none;stroke:#a82424;stroke-width:5;opacity:0}
 .smap.end .ring{animation:ring 1.6s ease-out infinite}
@@ -796,11 +799,12 @@ footer{grid-column:1/-1}
 </g>
 <g transform="translate(402 300)"><rect x="-262" y="-44" width="524" height="62" rx="31" fill="#fbf5ea"/><text class="lbm" x="0" y="0" text-anchor="middle">국립청소년바이오생명센터</text></g>
 <g id="mcarg"><g transform="rotate(0)"><g transform="scale(1.45)"><rect x="-24" y="-12" width="48" height="24" rx="7" fill="#fff" stroke="#4a1c0f" stroke-width="3"/><rect x="2" y="-9" width="12" height="18" rx="3" fill="#4a1c0f"/><rect x="-18" y="-8" width="8" height="16" rx="2" fill="#4a1c0f" opacity=".55"/><circle cx="22" cy="-8" r="3" fill="#ffd86b"/><circle cx="22" cy="8" r="3" fill="#ffd86b"/></g></g></g>
-<g id="mman" opacity="0"><circle r="19" fill="#a82424" stroke="#fff" stroke-width="5"/><circle r="5" fill="#fff"/></g>
+<g id="mman" opacity="0"><g class="mmf"><g class="mmb"><g class="ws ws-a"><circle cx="0" cy="-31" r="8"/><path d="M0-21-2 0M0-16-10-6M0-16 9-9M-2 0-11 18M-2 0 8 17"/><path d="M0-21-2 0M0-16-10-6M0-16 9-9M-2 0-11 18M-2 0 8 17"/></g><g class="ws ws-b" style="display:none"><circle cx="0" cy="-31" r="8"/><path d="M0-21-2 0M0-16 8-6M0-16-8-9M-2 0 6 18M-2 0-7 17"/><path d="M0-21-2 0M0-16 8-6M0-16-8-9M-2 0 6 18M-2 0-7 17"/></g></g></g></g>
+<g id="mbub" opacity="0"><g transform="translate(0 -128) scale(1.45)"><rect x="-48" y="-27" width="96" height="44" rx="22" fill="#fff" stroke="#a82424" stroke-width="4"/><path d="M-9 16 0 30 9 16Z" fill="#fff" stroke="#a82424" stroke-width="4" stroke-linejoin="round"/><rect x="-11" y="12" width="22" height="7" fill="#fff"/><text x="0" y="4" text-anchor="middle" font-family="GmarketSans,sans-serif" font-weight="700" font-size="26" fill="#a82424">하차</text></g></g>
 </svg>
 <button type="button" class="replay" id="mreplay">다시 보기</button>
 </figure>
-<ol class="msteps" id="msteps"><li>입구로 진입</li><li>주차장에 주차</li><li>본관까지 도보</li></ol>
+<ol class="msteps" id="msteps"><li>입구로 진입</li><li>주차 후 하차</li><li>걸어서 본관으로</li></ol>
 <figure class="fac"><img src="img/p-facility.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="하늘에서 본 국립청소년바이오생명센터 전경"></figure>
 <div class="gate-h"><div class="gno"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#hs"/></svg></div><div><b class="d">국립청소년바이오생명센터</b><span>전북 김제</span></div></div>
 <div class="body"><p class="ginfo">1월 14일(목) 낮 12시부터 입회를 받아요. 지도 앱에서 위치를 확인해 주세요.</p>
@@ -997,11 +1001,11 @@ document.querySelectorAll('[data-dl]').forEach(b=>b.addEventListener('click',asy
 (()=>{const box=document.getElementById('smap');if(!box)return;
  const NS='http://www.w3.org/2000/svg';
  const car=[[800,1300],[800,1120],[796,1078],[770,1056],[730,1050],[560,1048],[528,1060],[516,1085],[514,1112]],
-  walk=[[514,1100],[514,1045],[585,1012],[640,960],[650,860],[615,760],[560,660],[470,592],[410,548]];
+  walk=[[560,1094],[552,1045],[585,1012],[640,960],[650,860],[615,760],[560,660],[470,592],[410,548]];
  const cr=p=>{let d=`M${p[0][0]} ${p[0][1]}`;for(let i=0;i<p.length-1;i++){const a=p[i-1]||p[i],b=p[i],c=p[i+1],e=p[i+2]||c;
    d+=` C${b[0]+(c[0]-a[0])/6} ${b[1]+(c[1]-a[1])/6} ${c[0]-(e[0]-b[0])/6} ${c[1]-(e[1]-b[1])/6} ${c[0]} ${c[1]}`}return d};
  const pc=document.getElementById('mcar'),pw=document.getElementById('mwalk'),cg=document.getElementById('mcarg'),cgr=cg.firstElementChild,
-  man=document.getElementById('mman'),pin=document.getElementById('mpin'),steps=[...document.querySelectorAll('#msteps li')];
+  man=document.getElementById('mman'),bub=document.getElementById('mbub'),mmf=man.querySelector('.mmf'),mmb=man.querySelector('.mmb'),wa=man.querySelector('.ws-a'),wb=man.querySelector('.ws-b'),pin=document.getElementById('mpin'),steps=[...document.querySelectorAll('#msteps li')];
  pc.setAttribute('d',cr(car));
  const ref=document.createElementNS(NS,'path');ref.setAttribute('d',cr(walk));
  const Lc=pc.getTotalLength(),Lw=ref.getTotalLength();
@@ -1009,22 +1013,32 @@ document.querySelectorAll('[data-dl]').forEach(b=>b.addEventListener('click',asy
  const pt=(path,L,p)=>path.getPointAtLength(Math.max(0,Math.min(L,L*p)));
  const upto=p=>{if(p<=0)return 'M0 0';const n=Math.max(2,Math.round(80*p)),a=[];for(let i=0;i<=n;i++){const q=pt(ref,Lw,p*i/n);a.push(q.x.toFixed(1)+' '+q.y.toFixed(1))}return 'M'+a.join(' L')};
  let raf=0,t0=0;
+ const END=10.2,W0=6.3,W1=9.6;
  const draw=t=>{
-   const pcar=ease(cl(t,.3,4.6)),pwk=ease(cl(t,5.3,8.6));
+   const pcar=ease(cl(t,.3,4.6)),pwk=ease(cl(t,W0,W1));
    const q=pt(pc,Lc,pcar),f=pt(pc,Lc,pcar+.004),b=pt(pc,Lc,pcar-.004);
    cg.setAttribute('transform',`translate(${q.x} ${q.y})`);cgr.setAttribute('transform',`rotate(${Math.atan2(f.y-b.y,f.x-b.x)*180/Math.PI})`);
+   cg.setAttribute('opacity',(1-.45*cl(t,5.1,5.6)).toFixed(2));
    pc.style.strokeDashoffset=1-pcar;
-   const m=pt(ref,Lw,pwk);man.setAttribute('transform',`translate(${m.x} ${m.y})`);man.setAttribute('opacity',t<5?0:Math.min(1,(t-5)/.3));
+   // 하차: 차 옆에서 사람이 톡 나타남 → 말풍선 → 걸어감
+   const pop=cl(t,5.1,5.45),sc=pop<1?Math.sin(pop*Math.PI*.5)*(1+.25*Math.sin(pop*Math.PI)):1;
+   const m=pt(ref,Lw,pwk),m2=pt(ref,Lw,Math.min(1,pwk+.01));
+   man.setAttribute('transform',`translate(${m.x} ${m.y})`);man.setAttribute('opacity',t<5.1?0:1);
+   const dir=m2.x<m.x-0.5?-1:1;mmf.setAttribute('transform',`scale(${(dir*1.9*sc).toFixed(3)} ${(1.9*sc).toFixed(3)})`);
+   const walking=t>W0&&t<W1,phase=walking?Math.floor((t-W0)/.2)%2:0;wa.style.display=phase?'none':'';wb.style.display=phase?'':'none';
+   mmb.setAttribute('transform',walking?`translate(0 ${phase?-2:0})`:'');
+   const s0=pt(ref,Lw,0);bub.setAttribute('transform',`translate(${s0.x} ${s0.y})`);
+   bub.setAttribute('opacity',(cl(t,5.3,5.6)*(1-cl(t,6.6,7))).toFixed(2));
    pw.setAttribute('d',upto(pwk));
-   const pb=cl(t,8.6,9.1);pin.setAttribute('transform',`translate(402 ${440-(pb>0&&pb<1?Math.sin(pb*Math.PI)*26:0)})`);
-   const st=t<4.6?0:t<5.3?1:2;steps.forEach((li,i)=>li.classList.toggle('on',i===st));
-   box.classList.toggle('end',t>=9.1)};
+   const pb=cl(t,W1,W1+.5);pin.setAttribute('transform',`translate(402 ${440-(pb>0&&pb<1?Math.sin(pb*Math.PI)*26:0)})`);
+   const st=t<4.6?0:t<W0?1:2;steps.forEach((li,i)=>li.classList.toggle('on',i===st));
+   box.classList.toggle('end',t>=END-.1)};
  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
- const frame=now=>{const t=(now-t0)/1000;draw(t);if(t<9.2)raf=requestAnimationFrame(frame)};
+ const frame=now=>{const t=(now-t0)/1000;draw(t);if(t<END)raf=requestAnimationFrame(frame)};
  const play=()=>{cancelAnimationFrame(raf);t0=performance.now();raf=requestAnimationFrame(frame)};
- draw(reduce?9.2:0);
+ draw(reduce?END:0);
  if(!reduce){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();play()}},{threshold:.45});io.observe(box)}
- document.getElementById('mreplay').onclick=()=>{if(reduce)draw(9.2);else play()};
+ document.getElementById('mreplay').onclick=()=>{if(reduce)draw(END);else play()};
 })();
 /* 두 화면 전환: 같은 링크, #join 이면 온라인 입회 (대표자 확인을 먼저 거침) */
 {const vI=document.getElementById('vInfo'),vJ=document.getElementById('vJoin'),fj=document.querySelector('.fjoin'),gate=document.getElementById('jgate');let was=null,back=null;
