@@ -173,6 +173,7 @@ p{margin:0 0 10px}
 .apf .grp{background:var(--cream);border:1px solid var(--line);border-radius:16px;padding:14px 14px 4px;margin-bottom:22px}
 .grp legend{float:left;width:100%;padding:0;font:700 16px "GmarketSans",sans-serif;margin-bottom:10px}
 .f{display:block;margin-bottom:12px;min-width:0}
+.hint2{display:block;font-size:12.5px;color:var(--sub);margin-top:5px;line-height:1.4}
 .f>span{display:block;font-size:13px;font-weight:700;color:var(--sub);margin-bottom:5px}
 .f input,.f select{width:100%;min-height:46px;border:1.5px solid var(--line);border-radius:10px;background:#fff;padding:0 10px;letter-spacing:-.01em;font:500 16px "Paperlogy",sans-serif;color:var(--brown);box-sizing:border-box}
 .f input:focus,.f select:focus{outline:0;border-color:var(--tan);box-shadow:0 0 0 3px rgba(211,154,94,.25)}
@@ -572,12 +573,12 @@ footer{grid-column:1/-1}
 <section id="online" class="apf">
 <div class="kick"><svg viewBox="0 0 24 24"><use href="#hs"/></svg>교회별로 한 번에</div>
 <h2 class="d"><em>온라인</em> 입회원서</h2>
-<p class="lead">교회 단위로 참가자를 한 번에 적어 접수해요. 다 적고 아래 ‘접수하기’를 눌러 주세요.</p>
+<p class="lead">온라인 입회는 교회 단위로만 받아요. 참가자를 한 번에 적고 아래 ‘접수하기’를 눌러 주세요.</p>
 <form id="apform" novalidate>
 <fieldset class="grp"><legend>단체 정보</legend>
-<label class="f"><span>단체명(교회명)</span><input name="gname" autocomplete="organization" maxlength="60" required placeholder="예: 전남동부교회"></label>
+<label class="f"><span>교회명</span><input name="gname" autocomplete="organization" maxlength="60" required placeholder="예: 전남동부교회"></label>
 <div class="two">
-<label class="f"><span>대표자</span><input name="grep" autocomplete="name" maxlength="30" required placeholder="인솔 교사·교역자"></label>
+<label class="f"><span>대표자</span><input name="grep" autocomplete="name" maxlength="30" required placeholder="인솔 교사·교역자"><small class="hint2">학생 개인은 교회를 통해 입회해 주세요</small></label>
 <label class="f"><span>대표 연락처</span><input name="gtel" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" required placeholder="010-0000-0000"></label>
 </div>
 </fieldset>
@@ -899,7 +900,7 @@ document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()
  if(d0){f.gname.value=d0.group?.name||'';f.grep.value=d0.group?.rep||'';f.gtel.value=d0.group?.tel||'';(d0.people?.length?d0.people:[{}]).forEach(p=>addRow(p))}else addRow();
  function fail(msg,el){err.textContent=msg;err.hidden=false;if(el){el.scrollIntoView({block:'center',behavior:'smooth'});(el.focus?el:el.querySelector('input'))?.focus({preventScroll:true})}}
  f.addEventListener('submit',async e=>{e.preventDefault();err.hidden=true;f.querySelectorAll('.bad').forEach(x=>x.classList.remove('bad'));
-  for(const [el,msg] of [[f.gname,'단체명을 적어 주세요.'],[f.grep,'대표자를 적어 주세요.']])if(!el.value.trim()){el.classList.add('bad');return fail(msg,el)}
+  for(const [el,msg] of [[f.gname,'교회명을 적어 주세요.'],[f.grep,'대표자를 적어 주세요.']])if(!el.value.trim()){el.classList.add('bad');return fail(msg,el)}
   if(f.gtel.value.replace(/\D/g,'').length<9){f.gtel.classList.add('bad');return fail('대표 연락처를 확인해 주세요.',f.gtel)}
   const lis=[...pl.children].filter(li=>{const d=rowData(li);return d.name||d.sex||d.grade||d.tel});
   if(!lis.length){const n=pl.querySelector('[data-k=name]');n.classList.add('bad');return fail('참가자를 한 명 이상 적어 주세요.',n)}
@@ -917,7 +918,7 @@ document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()
    const n=body.people.length,m=body.people.filter(p=>p.sex==='남').length;
    document.getElementById('dn-id').textContent=j.id;
    const dl=document.getElementById('dn-list');dl.innerHTML='';
-   [['단체',body.group.name],['대표자',body.group.rep+' · '+body.group.tel],['인원',`남 ${m} · 여 ${n-m} · 계 ${n}명`],['명단',body.people.map(p=>p.name).join(', ')]].forEach(([a,b])=>{const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=a;dd.textContent=b;dl.append(dt,dd)});
+   [['교회',body.group.name],['대표자',body.group.rep+' · '+body.group.tel],['인원',`남 ${m} · 여 ${n-m} · 계 ${n}명`],['명단',body.people.map(p=>p.name).join(', ')]].forEach(([a,b])=>{const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=a;dd.textContent=b;dl.append(dt,dd)});
    document.getElementById('dn-fee').textContent=(n*5)+'만원';
    try{localStorage.removeItem(KEY)}catch(e){}
    f.hidden=true;done.hidden=false;done.scrollIntoView({block:'start',behavior:'smooth'});
