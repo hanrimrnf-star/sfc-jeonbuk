@@ -840,6 +840,7 @@ footer{grid-column:1/-1}
 <form id="apform" novalidate>
 <fieldset class="grp"><legend>단체 정보</legend>
 <label class="f"><span>교회명</span><input name="gname" autocomplete="organization" maxlength="60" required placeholder="예: 전남동부교회"></label>
+<label class="f"><span>노회</span><select name="gpres" required><option value="">노회를 골라 주세요</option><option>전라노회</option><option>전남동부노회</option><option>전북노회</option><option>타교단</option></select></label>
 <div class="two">
 <label class="f"><span>대표자</span><input name="grep" autocomplete="name" maxlength="30" required placeholder="인솔 교사·교역자"><small class="hint2">학생 개인은 교회를 통해 입회해 주세요</small></label>
 <label class="f"><span>대표 연락처</span><input name="gtel" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" required placeholder="010-0000-0000"></label>
@@ -1149,7 +1150,7 @@ document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()
      const q=view==='grid'?(k==='bad'?'td.bad-val input':k==='room'?'[data-c=sep]':`[data-c=${k}]`):(k==='sex'?'input[type=radio]':`[data-k=${k}]`);(el.querySelector(q)||el.querySelector('input')).focus({preventScroll:true})});miss.append(b)})}
   return{n,m,w,lack,issues}}
  const clean=d=>({name:d.name,sex:d.sex,grade:d.grade,tel:d.tel,room:d.room||'',sep:!!d.sep,rawSex:d.rawSex||'',rawGrade:d.rawGrade||''});
- let saveT;function changed(){clearTimeout(saveT);saveT=setTimeout(()=>{store.set(KEY,JSON.stringify({group:{name:f.gname.value.trim(),rep:f.grep.value.trim(),tel:f.gtel.value.trim()},people:rows().filter(filled).map(clean)}))},300)}
+ let saveT;function changed(){clearTimeout(saveT);saveT=setTimeout(()=>{store.set(KEY,JSON.stringify({group:{name:f.gname.value.trim(),pres:f.gpres.value,rep:f.grep.value.trim(),tel:f.gtel.value.trim()},people:rows().filter(filled).map(clean)}))},300)}
  function load(){try{return JSON.parse(store.get(KEY)||'null')}catch(e){return null}}
  function applyView(){const v=PC.matches?'grid':'card';if(v===view)return;const keep=view?rows().filter(filled).map(clean):null;view=v;if(keep)setRows(keep)}
 
@@ -1198,14 +1199,14 @@ document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()
  /* 처음 열 때 */
  view=PC.matches?'grid':'card';
  const d0=load();
- if(d0){f.gname.value=d0.group?.name||'';f.grep.value=d0.group?.rep||'';f.gtel.value=d0.group?.tel||''}
+ if(d0){f.gname.value=d0.group?.name||'';f.gpres.value=d0.group?.pres||'';f.grep.value=d0.group?.rep||'';f.gtel.value=d0.group?.tel||''}
  setRows((d0?.people||[]).filter(filled));
  PC.addEventListener?PC.addEventListener('change',applyView):PC.addListener(applyView);
 
  /* 접수 */
  function fail(msg,el){err.textContent=msg;err.hidden=false;if(el){el.scrollIntoView({block:'center',behavior:'smooth'});(el.matches?.('input,select')?el:el.querySelector('input,select'))?.focus({preventScroll:true})}else err.scrollIntoView({block:'nearest',behavior:'smooth'})}
  f.addEventListener('submit',async e=>{e.preventDefault();err.hidden=true;f.querySelectorAll('.bad').forEach(x=>x.classList.remove('bad'));
-  for(const [el,msg] of [[f.gname,'교회명을 적어 주세요.'],[f.grep,'대표자를 적어 주세요.']])if(!el.value.trim()){el.classList.add('bad');return fail(msg,el)}
+  for(const [el,msg] of [[f.gname,'교회명을 적어 주세요.'],[f.gpres,'노회를 골라 주세요.'],[f.grep,'대표자를 적어 주세요.']])if(!el.value.trim()){el.classList.add('bad');return fail(msg,el)}
   if(digits(f.gtel.value).length<9){f.gtel.classList.add('bad');return fail('대표 연락처를 확인해 주세요.',f.gtel)}
   const list=rows().filter(filled);
   if(!list.length){const n=f.querySelector(view==='grid'?'[data-c=name]':'[data-k=name]');return fail('참가자를 한 명 이상 적어 주세요.',n)}
@@ -1217,7 +1218,7 @@ document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()
   if(list.length>MAX)return fail(`한 번에 ${MAX}명까지 접수할 수 있어요. 나눠서 접수해 주세요.`);
   if(!f.agree.checked)return fail('개인정보 수집·이용 동의 확인에 체크해 주세요.',f.agree.closest('.agree'));
   if(!ENDPOINT)return fail('온라인 접수 준비 중이에요. 잠시 뒤 다시 시도하시거나, 엑셀 원서로 접수해 주세요.');
-  const body={group:{name:f.gname.value.trim(),rep:f.grep.value.trim(),tel:f.gtel.value.trim()},people:list.map(d=>({name:d.name,sex:d.sex,grade:d.grade,tel:d.tel,sep:!!d.sep})),agree:true,website:f.website.value};
+  const body={group:{name:f.gname.value.trim(),pres:f.gpres.value,rep:f.grep.value.trim(),tel:f.gtel.value.trim()},people:list.map(d=>({name:d.name,sex:d.sex,grade:d.grade,tel:d.tel,sep:!!d.sep})),agree:true,website:f.website.value};
   sub.disabled=true;sub.textContent='접수하는 중…';
   try{const res=await fetch(ENDPOINT,{method:'POST',body:JSON.stringify(body)});const j=await res.json();
    if(!j.ok){const m={closed:'선입회 기간이 끝나 온라인 접수가 마감되었어요. 당일 입회로 와 주세요.',too_many:`한 번에 ${MAX}명까지 접수할 수 있어요. 나눠서 접수해 주세요.`,agree:'개인정보 수집·이용 동의 확인에 체크해 주세요.'};
@@ -1225,7 +1226,7 @@ document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()
    const n=body.people.length,m=body.people.filter(p=>p.sex==='남').length,church=j.group||body.group.name;
    $('dn-id').textContent=j.id;
    const dl=$('dn-list');dl.innerHTML='';
-   [['교회',church],['대표자',body.group.rep+' · '+body.group.tel],['인원',`남 ${m} · 여 ${n-m} · 계 ${n}명`],['명단',body.people.map(p=>p.name).join(', ')]].forEach(([a,b])=>{const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=a;dd.textContent=b;dl.append(dt,dd)});
+   [['교회',church+' · '+(j.pres||body.group.pres)],['대표자',body.group.rep+' · '+body.group.tel],['인원',`남 ${m} · 여 ${n-m} · 계 ${n}명`],['명단',body.people.map(p=>p.name).join(', ')]].forEach(([a,b])=>{const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=a;dd.textContent=b;dl.append(dt,dd)});
    const dup=$('dn-dup');dup.hidden=!(j.dups&&j.dups.length);if(!dup.hidden)dup.textContent=`같은 교회에 이미 접수된 이름이 있어요: ${j.dups.join(', ')}. 같은 사람이라면 담당자에게 알려 주세요.`;
    $('dn-fee').textContent=(n*5)+'만원';$('dn-payer').textContent=church;
    store.del(KEY);f.hidden=true;done.hidden=false;done.scrollIntoView({block:'start',behavior:'smooth'});
