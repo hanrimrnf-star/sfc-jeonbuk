@@ -391,9 +391,9 @@ body.gated{overflow:hidden}
 .smap .lb.s{font-size:34px}
 .smap .lbm{font:700 34px "GmarketSans",sans-serif;fill:#4a1c0f}
 .smap .route{fill:none;stroke:#d39a5e;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;opacity:.95}
-.smap .ws circle{fill:#a82424;stroke:#fff;stroke-width:5;paint-order:stroke}
+.smap .ws circle{fill:#4a1c0f;stroke:#fff;stroke-width:5;paint-order:stroke}
 .smap .ws path{fill:none;stroke:#fff;stroke-width:13;stroke-linecap:round;stroke-linejoin:round}
-.smap .ws path+path{stroke:#a82424;stroke-width:6}
+.smap .ws path+path{stroke:#4a1c0f;stroke-width:6}
 .smap .trail{fill:none;stroke:#fff;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 16}
 .smap .ring{fill:none;stroke:#a82424;stroke-width:5;opacity:0}
 .smap.end .ring{animation:ring 1.6s ease-out infinite}
@@ -800,7 +800,7 @@ footer{grid-column:1/-1}
 <g transform="translate(402 300)"><rect x="-262" y="-44" width="524" height="62" rx="31" fill="#fbf5ea"/><text class="lbm" x="0" y="0" text-anchor="middle">국립청소년바이오생명센터</text></g>
 <g id="mcarg"><g transform="rotate(0)"><g transform="scale(1.45)"><rect x="-24" y="-12" width="48" height="24" rx="7" fill="#fff" stroke="#4a1c0f" stroke-width="3"/><rect x="2" y="-9" width="12" height="18" rx="3" fill="#4a1c0f"/><rect x="-18" y="-8" width="8" height="16" rx="2" fill="#4a1c0f" opacity=".55"/><circle cx="22" cy="-8" r="3" fill="#ffd86b"/><circle cx="22" cy="8" r="3" fill="#ffd86b"/></g></g></g>
 <g id="mman" opacity="0"><g class="mmf"><g class="mmb"><g class="ws ws-a"><circle cx="0" cy="-31" r="8"/><path d="M0-21-2 0M0-16-10-6M0-16 9-9M-2 0-11 18M-2 0 8 17"/><path d="M0-21-2 0M0-16-10-6M0-16 9-9M-2 0-11 18M-2 0 8 17"/></g><g class="ws ws-b" style="display:none"><circle cx="0" cy="-31" r="8"/><path d="M0-21-2 0M0-16 8-6M0-16-8-9M-2 0 6 18M-2 0-7 17"/><path d="M0-21-2 0M0-16 8-6M0-16-8-9M-2 0 6 18M-2 0-7 17"/></g></g></g></g>
-<g id="mbub" opacity="0"><g transform="translate(0 -128) scale(1.45)"><rect x="-48" y="-27" width="96" height="44" rx="22" fill="#fff" stroke="#a82424" stroke-width="4"/><path d="M-9 16 0 30 9 16Z" fill="#fff" stroke="#a82424" stroke-width="4" stroke-linejoin="round"/><rect x="-11" y="12" width="22" height="7" fill="#fff"/><text x="0" y="4" text-anchor="middle" font-family="GmarketSans,sans-serif" font-weight="700" font-size="26" fill="#a82424">하차</text></g></g>
+<g id="mbub" opacity="0"><g transform="translate(0 -92) scale(1.3)"><rect x="-48" y="-27" width="96" height="44" rx="22" fill="#fff" stroke="#4a1c0f" stroke-width="4"/><path d="M-9 16 0 30 9 16Z" fill="#fff" stroke="#4a1c0f" stroke-width="4" stroke-linejoin="round"/><rect x="-11" y="12" width="22" height="7" fill="#fff"/><text x="0" y="4" text-anchor="middle" font-family="GmarketSans,sans-serif" font-weight="700" font-size="26" fill="#4a1c0f">하차</text></g></g>
 </svg>
 <button type="button" class="replay" id="mreplay">다시 보기</button>
 </figure>
@@ -1024,7 +1024,7 @@ document.querySelectorAll('[data-dl]').forEach(b=>b.addEventListener('click',asy
    const pop=cl(t,5.1,5.45),sc=pop<1?Math.sin(pop*Math.PI*.5)*(1+.25*Math.sin(pop*Math.PI)):1;
    const m=pt(ref,Lw,pwk),m2=pt(ref,Lw,Math.min(1,pwk+.01));
    man.setAttribute('transform',`translate(${m.x} ${m.y})`);man.setAttribute('opacity',t<5.1?0:1);
-   const dir=m2.x<m.x-0.5?-1:1;mmf.setAttribute('transform',`scale(${(dir*1.9*sc).toFixed(3)} ${(1.9*sc).toFixed(3)})`);
+   const dir=m2.x<m.x-0.5?-1:1;mmf.setAttribute('transform',`scale(${(dir*1.2*sc).toFixed(3)} ${(1.2*sc).toFixed(3)})`);
    const walking=t>W0&&t<W1,phase=walking?Math.floor((t-W0)/.2)%2:0;wa.style.display=phase?'none':'';wb.style.display=phase?'':'none';
    mmb.setAttribute('transform',walking?`translate(0 ${phase?-2:0})`:'');
    const s0=pt(ref,Lw,0);bub.setAttribute('transform',`translate(${s0.x} ${s0.y})`);
