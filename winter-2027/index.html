@@ -741,6 +741,8 @@ footer{grid-column:1/-1}
 @media(min-width:1024px){#vJoin #online .grp{border-top:1px solid var(--brown);margin-top:16px}}
 /* 선배포: 강사 사진 수집 전까지 숨김 — 공개할 때 .lect의 tbd 클래스와 .t2·.tl의 hidden을 지우면 됨 */
 .tl[hidden],.tier[hidden]{display:none}
+.gimg{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:60% 50%;border-radius:16px;margin:0 0 10px}
+@media(min-width:1024px){.gimg{aspect-ratio:1200/440;margin-bottom:18px}}
 .lect.tbd .lc .ph,.lect.tbd .lc b,.lect.tbd .lc .org,.lect.tbd .lc .lt{display:none}
 .lect.tbd{grid-template-columns:repeat(3,minmax(0,1fr))}
 .lect.tbd .lc{display:flex;justify-content:center;align-items:center;min-height:64px;padding:14px 8px}
@@ -838,6 +840,7 @@ footer{grid-column:1/-1}
 </div></div>
 <div class="pgroup"><h3 class="gt d"><span>03</span>신앙과 삶 · 선택특강</h3>
 <p class="gdesc">진로, 공동체, AI 윤리 같은 우리 삶의 중요한 문제들을 기독교적인 관점에서 함께 배우고 고민하는 시간입니다.</p>
+<img class="gimg" src="img/p-lecture.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="선택특강에서 강의하는 강사와 듣는 학생들">
 <div class="lect tbd">
 <div class="lc"><div class="ph empty" aria-hidden="true"><span>김</span></div><div class="lx"><span class="tag d">AI 윤리</span><b class="d">김경민 교수</b><span class="org">전남대 여수캠퍼스 · 여수시민교회</span></div></div>
 <div class="lc"><div class="ph"><img src="img/lee.jpg" width="600" height="600" loading="lazy" decoding="async" alt="이승범 목사"></div><div class="lx"><span class="tag d">공동체</span><b class="d">이승범 목사</b><span class="org">광주광산교회</span></div></div>
