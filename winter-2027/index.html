@@ -5,7 +5,20 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="2027 전라권역 SFC 겨울중고생대회 · 흩어진 성도여 연합하여 교회로 · 2027.1.14(목)–16(토) 국립청소년바이오생명센터(전북 김제)">
 <title>2027 전라권역 SFC 겨울중고생대회</title>
-<meta name="claude:search" content="2027년 1월 전라권역 SFC 겨울중고생대회 홍보용 모바일 안내 페이지. 첫 화면에서 흩어진 도형 조각이 모여 주제 로고와 교회 모양을 이루고, 이어서 초대의 글, 선입회 방법과 입회비, 날짜별 타임테이블, 프로그램과 강사, 오시는 길, 문의처를 보여 줍니다. 베이지 바탕에 큰 자모 도형과 갈색·빨강·황토색 면을 쓴 수련회 포스터형 랜딩 페이지입니다.">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ebe3c9">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://hanrimrnf-star.github.io/sfc-jeonbuk/winter-2027/">
+<meta property="og:title" content="2027 전라권역 SFC 겨울중고생대회">
+<meta property="og:description" content="흩어진 성도여 연합하여 교회로 · 2027.1.14(목)–16(토) 국립청소년바이오생명센터(전북 김제) · 선입회 12.21–1.3">
+<meta property="og:image" content="https://hanrimrnf-star.github.io/sfc-jeonbuk/winter-2027/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2027 전라권역 SFC 겨울중고생대회">
+<meta name="twitter:description" content="흩어진 성도여 연합하여 교회로 · 2027.1.14(목)–16(토) 국립청소년바이오생명센터(전북 김제)">
+<meta name="twitter:image" content="https://hanrimrnf-star.github.io/sfc-jeonbuk/winter-2027/img/og.jpg">
 <style>
 @font-face{font-family:"GmarketSans";src:url(fonts/GmarketSansBold.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:"Paperlogy";src:url(fonts/Paperlogy-4Regular.woff2) format("woff2");font-weight:400;font-display:swap}
@@ -808,7 +821,7 @@ footer{grid-column:1/-1}
 <figure class="fac"><img src="img/p-facility.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="하늘에서 본 국립청소년바이오생명센터 전경"></figure>
 <div class="gate-h"><div class="gno"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#hs"/></svg></div><div><b class="d">국립청소년바이오생명센터</b><span>전북 김제</span></div></div>
 <div class="body"><p class="ginfo">1월 14일(목) 낮 12시부터 입회를 받아요. 지도 앱에서 위치를 확인해 주세요.</p>
-<div class="cta left"><a class="btn" href="https://map.naver.com/p/search/%EA%B5%AD%EB%A6%BD%EC%B2%AD%EC%86%8C%EB%85%84%EB%B0%94%EC%9D%B4%EC%98%A4%EC%83%9D%EB%AA%85%EC%84%BC%ED%84%B0">네이버 지도</a><a class="btn t" href="https://map.kakao.com/?q=%EA%B5%AD%EB%A6%BD%EC%B2%AD%EC%86%8C%EB%85%84%EB%B0%94%EC%9D%B4%EC%98%A4%EC%83%9D%EB%AA%85%EC%84%BC%ED%84%B0">카카오맵</a><a class="btn w" style="box-shadow:inset 0 0 0 2px var(--brown)" href="https://booking.kywa.or.kr/centerinfo/facilities_info.do?center=nyac">시설 둘러보기</a></div></div>
+<div class="cta left"><a class="btn" href="https://map.naver.com/p/search/%EA%B5%AD%EB%A6%BD%EC%B2%AD%EC%86%8C%EB%85%84%EB%B0%94%EC%9D%B4%EC%98%A4%EC%83%9D%EB%AA%85%EC%84%BC%ED%84%B0" target="_blank" rel="noopener">네이버 지도</a><a class="btn t" href="https://map.kakao.com/?q=%EA%B5%AD%EB%A6%BD%EC%B2%AD%EC%86%8C%EB%85%84%EB%B0%94%EC%9D%B4%EC%98%A4%EC%83%9D%EB%AA%85%EC%84%BC%ED%84%B0" target="_blank" rel="noopener">카카오맵</a><a class="btn w" style="box-shadow:inset 0 0 0 2px var(--brown)" href="https://booking.kywa.or.kr/centerinfo/facilities_info.do?center=nyac" target="_blank" rel="noopener">시설 둘러보기</a></div></div>
 </div>
 </section>
 
@@ -940,7 +953,6 @@ footer{grid-column:1/-1}
 </div></div>
 <div class="toast" id="toast" role="status"></div>
 <div class="prog" aria-hidden="true"></div>
-<script src="files/apply-data.js" defer></script>
 <script>
 {
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -958,8 +970,9 @@ hero.addEventListener('click',e=>{
   if(!reduce&&e.target.closest('.logo')){scrollTo(0,0);play()}
 });
 document.addEventListener('click',ev=>{const a=ev.target.closest('a[href^="#"]');if(!a||a.getAttribute('href')==='#join'||document.body.classList.contains('is-join'))return;const t=document.querySelector(a.getAttribute('href'));if(!t)return;ev.preventDefault();t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})});
-document.querySelectorAll('main>section').forEach(el=>el.classList.add('rv'));
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('#vInfo>section').forEach(el=>el.classList.add('rv'));
+document.querySelectorAll('#vJoin>section').forEach(el=>el.classList.add('in'));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.02,rootMargin:'0px 0px -4% 0px'});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 const tabs=[...document.querySelectorAll('[role=tab]')];
 const sel=b=>tabs.forEach(x=>{const on=x===b;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});
@@ -983,7 +996,8 @@ document.querySelectorAll('[data-dl]').forEach(b=>b.addEventListener('click',asy
   if(!dls){
     try{const r=await fetch('files/apply-2027.xlsx',{method:'HEAD'});if(r.ok){const x=document.createElement('a');x.href='files/apply-2027.xlsx';x.download='2027_전라권역SFC_겨울_중고생대회_사무입회원서.xlsx';document.body.appendChild(x);x.click();x.remove();return}}catch(e){}
     show('카카오톡 채널 ‘전라SFC중고생대회’에서 원서를 받아 주세요');return}
-  try{const raw=atob(window.APPLY_XLSX||'');if(!raw)throw{code:'unavailable'};
+  try{if(!window.APPLY_XLSX){await new Promise((ok,no)=>{const s=document.createElement('script');s.src='files/apply-data.js';s.onload=ok;s.onerror=no;document.head.append(s)}).catch(()=>{})}
+    const raw=atob(window.APPLY_XLSX||'');if(!raw)throw{code:'unavailable'};
     const u=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)u[i]=raw.charCodeAt(i);
     await dls.save({filename:'2027_전라권역SFC_겨울_중고생대회_사무입회원서.xlsx',data:u});}
   catch(e){if(e&&e.code==='declined')return;show(e&&e.code==='rate_limited'?'잠시 후 다시 눌러 주세요':'카카오톡 채널에서 원서를 받아 주세요')}
@@ -1067,9 +1081,15 @@ document.querySelectorAll('[data-dl]').forEach(b=>b.addEventListener('click',asy
  addEventListener('scroll',upd,{passive:true});upd()}
 const t=document.getElementById('toast');
 const show=m=>{t.textContent=m;t.classList.add('on');clearTimeout(show.h);show.h=setTimeout(()=>t.classList.remove('on'),1800)};
+const copyText=async v=>{
+  if(navigator.clipboard&&window.isSecureContext){try{await navigator.clipboard.writeText(v);return true}catch(e){}}
+  const ta=document.createElement('textarea');ta.value=v;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:-9999px;left:-9999px;opacity:0';
+  document.body.append(ta);ta.focus();ta.select();ta.setSelectionRange(0,v.length);
+  let ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.remove();return ok};
 document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{
   const v=b.dataset.copy==='page'?location.href.split('#')[0].split('?')[0]:b.dataset.copy;
-  try{await navigator.clipboard.writeText(v);if(!b.dataset.label)b.dataset.label=b.textContent;b.textContent='복사됨 ✓';b.classList.add('ok');clearTimeout(b._t);b._t=setTimeout(()=>{b.textContent=b.dataset.label;b.classList.remove('ok')},1600)}catch(e){show('길게 눌러 직접 복사해 주세요')}
+  if(await copyText(v)){if(!b.dataset.label)b.dataset.label=b.textContent;b.textContent='복사됨 ✓';b.classList.add('ok');clearTimeout(b._t);b._t=setTimeout(()=>{b.textContent=b.dataset.label;b.classList.remove('ok')},1600);if(b.dataset.msg)show(b.dataset.msg)}
+  else show('길게 눌러 직접 복사해 주세요')
 }));
 
 /* 온라인 입회원서 → Apps Script */
@@ -1256,7 +1276,7 @@ document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()
    store.del(KEY);f.hidden=true;done.hidden=false;done.scrollIntoView({block:'start',behavior:'smooth'});
   }catch(x){fail(x.message&&!/fetch|network|JSON|Load failed/i.test(x.message)?x.message:'접수가 전송되지 않았어요. 인터넷 연결을 확인하고 다시 눌러 주세요. 계속 안 되면 엑셀 원서로 접수해 주세요.')}
   finally{sub.disabled=false;sub.textContent='접수하기'}});
- $('apagain').addEventListener('click',()=>{f.reset();checking=false;setRows([]);done.hidden=true;f.hidden=false;f.scrollIntoView({block:'start'})});
+ $('apagain').addEventListener('click',()=>{f.reset();checking=false;$('apfmsg').hidden=true;$('apfmsg').textContent='';err.hidden=true;err.textContent='';setRows([]);done.hidden=true;f.hidden=false;f.scrollIntoView({block:'start'})});
 }
 }
 </script>
