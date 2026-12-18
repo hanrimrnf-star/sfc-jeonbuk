@@ -741,6 +741,9 @@ footer{grid-column:1/-1}
 @media(min-width:1024px){#vJoin #online .grp{border-top:1px solid var(--brown);margin-top:16px}}
 /* 선배포: 강사 사진 수집 전까지 숨김 — 공개할 때 .lect의 tbd 클래스와 .t2·.tl의 hidden을 지우면 됨 */
 .tl[hidden],.tier[hidden]{display:none}
+.apgate{text-align:center;padding:30px 4px 14px}
+.apgate b{display:block;font-size:21px;color:var(--brown);margin-bottom:8px}
+.apgate p{margin:0 auto 16px;max-width:440px;font-size:14.5px;color:var(--sub);line-height:1.65}
 .gimg{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:60% 50%;border-radius:16px;margin:0 0 10px}
 @media(min-width:1024px){.gimg{aspect-ratio:1200/440;margin-bottom:18px}}
 .lect.tbd .lc .ph,.lect.tbd .lc b,.lect.tbd .lc .org,.lect.tbd .lc .lt{display:none}
@@ -1019,6 +1022,10 @@ footer{grid-column:1/-1}
 </table>
 </section>
 <section id="online" class="apf">
+<div class="apgate" id="apgate" hidden>
+<div data-st="before"><b class="d">온라인 입회는<br class="mbr"> 12월 21일(월)부터 열려요</b><p>선입회 기간(12. 21 – 1. 3)에만 접수할 수 있어요. 엑셀 원서로 명단을 미리 정리해 두시면, 접수가 열린 뒤 파일만 올리면 돼요.</p><a class="btn sm" data-dl href="files/apply-2027.xlsx" download="2027_전라권역SFC_겨울_중고생대회_사무입회원서.xlsx">입회원서 다운로드 (엑셀)</a></div>
+<div data-st="after"><b class="d">선입회 온라인 접수가 마감되었어요</b><p>이제는 당일입회(14만원)로 참가할 수 있어요. 1월 14일(목) 낮 12시부터 대회 장소에서 입회를 받아요. 궁금한 점은 아래 문의처로 연락해 주세요.</p></div>
+</div>
 <form id="apform" novalidate>
 <fieldset class="grp"><legend class="sh"><i>1</i>단체 정보</legend>
 <label class="f"><span>교회명</span><input name="gname" autocomplete="organization" maxlength="60" required placeholder="예: 전남동부교회"></label>
@@ -1255,6 +1262,12 @@ document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()
  const f=$('apform'),pl=$('plist'),tpl=$('ptpl'),gb=$('pgrid').tBodies[0],cnt=$('apcnt'),sum=$('apsum'),err=$('aperr'),miss=$('apmiss'),
   sub=$('apsubmit'),done=$('apdone'),KEY='w27-apply-draft',MAX=150;
  const PC=matchMedia('(min-width:1024px)');
+ /* 선입회 기간에만 온라인 입회 (한국 시간). 서버(Code.gs OPEN_AT·CLOSE_AT)도 같은 기준으로 막음. ?preview 를 붙이면 화면만 미리 볼 수 있음 */
+ const OPEN_AT=Date.parse('2026-12-21T00:00:00+09:00'),CLOSE_AT=Date.parse('2027-01-03T23:59:59+09:00'),PREVIEW=/[?&]preview\b/.test(location.search);
+ const gate=()=>{const t=Date.now(),st=t<OPEN_AT?'before':t>CLOSE_AT?'after':'open',g=$('apgate');
+  if(st==='open'||PREVIEW){g.hidden=true;return true}
+  g.querySelectorAll('[data-st]').forEach(x=>x.hidden=x.dataset.st!==st);g.hidden=false;f.hidden=true;done.hidden=true;return false};
+ gate();
  let uid=0,checking=false,view=null;
  const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 
@@ -1406,7 +1419,7 @@ document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()
 
  /* 접수 */
  function fail(msg,el){err.textContent=msg;err.hidden=false;if(el){el.scrollIntoView({block:'center',behavior:'smooth'});(el.matches?.('input,select')?el:el.querySelector('input,select'))?.focus({preventScroll:true})}else err.scrollIntoView({block:'nearest',behavior:'smooth'})}
- f.addEventListener('submit',async e=>{e.preventDefault();err.hidden=true;f.querySelectorAll('.bad').forEach(x=>x.classList.remove('bad'));
+ f.addEventListener('submit',async e=>{e.preventDefault();if(!PREVIEW&&!gate())return;err.hidden=true;f.querySelectorAll('.bad').forEach(x=>x.classList.remove('bad'));
   for(const [el,msg] of [[f.gname,'교회명을 적어 주세요.'],[f.gpres,'노회를 골라 주세요.'],[f.grep,'대표자를 적어 주세요.']])if(!el.value.trim()){el.classList.add('bad');return fail(msg,el)}
   if(digits(f.gtel.value).length<9){f.gtel.classList.add('bad');return fail('대표 연락처를 확인해 주세요.',f.gtel)}
   const list=rows().filter(filled);
@@ -1422,7 +1435,7 @@ document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()
   const body={group:{name:f.gname.value.trim(),pres:f.gpres.value,rep:f.grep.value.trim(),tel:f.gtel.value.trim()},people:list.map(d=>({name:d.name,sex:d.sex,grade:d.grade,tel:d.tel,sep:!!d.sep})),agree:true,website:f.website.value};
   sub.disabled=true;sub.textContent='접수하는 중…';
   try{const res=await fetch(ENDPOINT,{method:'POST',body:JSON.stringify(body)});const j=await res.json();
-   if(!j.ok){const m={closed:'선입회 기간이 끝나 온라인 접수가 마감되었어요. 당일 입회로 와 주세요.',too_many:`한 번에 ${MAX}명까지 접수할 수 있어요. 나눠서 접수해 주세요.`,agree:'개인정보 수집·이용 동의 확인에 체크해 주세요.'};
+   if(!j.ok){const m={not_open:'온라인 입회는 12월 21일(월) 0시부터 접수할 수 있어요.',closed:'선입회 기간이 끝나 온라인 접수가 마감되었어요. 당일 입회로 와 주세요.',too_many:`한 번에 ${MAX}명까지 접수할 수 있어요. 나눠서 접수해 주세요.`,agree:'개인정보 수집·이용 동의 확인에 체크해 주세요.'};
     throw new Error(m[j.error]||'입력 내용을 다시 확인해 주세요.')}
    const n=body.people.length,m=body.people.filter(p=>p.sex==='남').length,church=j.group||body.group.name;
    const pres=j.pres||body.group.pres;$('dn-church').textContent=church;$('dn-pres').textContent=pres||'2027 전라 SFC';

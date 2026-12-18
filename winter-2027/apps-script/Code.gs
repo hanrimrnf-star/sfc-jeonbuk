@@ -15,7 +15,8 @@
 // 접수될 때마다 알림 메일을 받으려면 주소를 넣으세요. 비워 두면 보내지 않습니다.
 var NOTIFY_EMAIL = 'dmsdud3454@gmail.com'; // 고은영 간사
 
-// 이 시각(한국 시간) 이후에는 접수를 받지 않습니다. 비워 두면 제한 없음.
+// 선입회 기간(한국 시간)에만 접수를 받습니다. 비워 두면 제한 없음.
+var OPEN_AT = '2026-12-21T00:00:00+09:00';
 var CLOSE_AT = '2027-01-03T23:59:59+09:00';
 
 var MAX_PEOPLE = 150;
@@ -74,6 +75,7 @@ function doGet() {
 function doPost(e) {
   var lock = LockService.getScriptLock();
   try {
+    if (OPEN_AT && new Date() < new Date(OPEN_AT)) return json_({ ok: false, error: 'not_open' });
     if (!isOpen_()) return json_({ ok: false, error: 'closed' });
 
     var d = JSON.parse((e && e.postData && e.postData.contents) || '{}');
@@ -342,6 +344,7 @@ function nextId_() {
 }
 
 function isOpen_() {
+  if (OPEN_AT && new Date() < new Date(OPEN_AT)) return false;
   return !CLOSE_AT || new Date() <= new Date(CLOSE_AT);
 }
 
