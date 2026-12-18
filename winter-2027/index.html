@@ -322,16 +322,23 @@ body.gated{overflow:hidden}
 .who i{display:grid;place-items:center;background:var(--paper);border:1px solid var(--line);font:700 14px "GmarketSans",sans-serif;font-style:normal;color:#d6c3ad}
 .who b{color:var(--brown)}
 .lect{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.lc{border:1px solid var(--line);border-radius:16px;background:var(--cream);padding:12px 8px 12px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}
-.lc .tag{font-size:14px;color:#fff;background:var(--brown);border-radius:999px;padding:3px 10px;margin-bottom:6px}
-.lc .ph{width:72%;margin:0 0 6px;padding-bottom:72%;border-radius:50%}
-.lc b{font-size:14.5px;line-height:1.3}.lc>span:last-child:not(.tag){font-size:11.5px;color:var(--sub);line-height:1.35}
+.lect{grid-template-columns:1fr}
+.lc{border:1px solid var(--line);border-radius:16px;background:var(--cream);padding:14px;display:grid;grid-template-columns:68px minmax(0,1fr);gap:14px;align-items:center}
+.lc .ph{width:68px;height:68px;margin:0;padding:0;border-radius:50%}
+.lc .lx{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0}
+.lc .tag{font-size:13px;color:#fff;background:var(--brown);border-radius:999px;padding:3px 10px 2px;margin-bottom:3px}
+.lc b{font-size:16px;line-height:1.3}.lc .org{font-size:13px;color:var(--sub);line-height:1.35}
+.lc .lt{margin:6px 0 0;padding:7px 10px;border-radius:10px;background:var(--paper);font-size:13.5px;font-weight:700;line-height:1.45;color:var(--brown)}
 .lc .ph.empty,.tspk .ph.empty{background:var(--paper);border:1px solid var(--line)}
 .lc .ph.empty span,.tspk .ph.empty span{position:absolute;inset:0;display:grid;place-items:center;font:700 26px "GmarketSans",sans-serif;color:#d6c3ad}
 .tspk .ph.empty{background:rgba(255,255,255,.35);border:0}.tspk .ph.empty span{color:#fff}
-.tspk{display:flex;align-items:center;gap:12px;margin:14px 0 10px}
-.tspk .ph{width:64px;height:64px;padding:0;margin:0;border-radius:12px;flex:none}
-.tspk b{display:block;font-size:17px}.tspk span{font-size:13.5px;opacity:.85}
+.tspk{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px 14px;align-items:center;margin:16px 0 12px}
+.tspk .ph{width:84px;height:84px;padding:0;margin:0;border-radius:14px}
+.tspk b{display:block;font-size:19px}.tspk .deg{display:block;font-size:13.5px;margin-top:2px}
+.tspk .cv{grid-column:1/-1;list-style:none;margin:0;padding:12px 14px;border-radius:14px;background:rgba(251,245,234,.45);font-size:14px;line-height:1.5}
+.tspk .cv li{position:relative;padding-left:12px;break-inside:avoid}
+.tspk .cv li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--brown)}
+.tspk .cv li:first-child{font-weight:700}
 .rule{border-radius:14px;padding:14px 16px;background:#f7e9e6;margin:0 0 14px}
 .rule b{display:block;color:var(--red);font-size:16.5px;margin-bottom:4px}.rule p{margin:0;font-size:14.5px;color:var(--brown)}
 .gcta{display:grid;gap:8px}
@@ -347,7 +354,8 @@ body.gated{overflow:hidden}
 @media(min-width:1024px){
 .hero .frame .stu{display:none}
 .pgroup .prog-list{grid-template-columns:repeat(2,minmax(0,1fr))}
-.lect{gap:18px}.lc{padding:22px 18px}.lc .ph{width:60%;padding-bottom:60%}.lc b{font-size:19px}.lc>span:last-child:not(.tag){font-size:13.5px}
+.lect{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.lc{grid-template-columns:1fr;justify-items:center;align-content:start;padding:24px 20px;text-align:center}.lc .ph{width:120px;height:120px}.lc .lx{align-items:center}.lc b{font-size:19px}.lc .org{font-size:13.5px}.lc .lt{font-size:14px}
+.tspk{grid-template-columns:128px minmax(0,1fr);column-gap:24px}.tspk .ph{width:128px;height:128px;grid-row:1/span 2}.tspk .cv{grid-column:2;columns:2;column-gap:28px;margin-top:4px}
 #guide{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:48px;align-items:start}
 .faqh{margin-top:0}
 .gcta{grid-template-columns:1fr 1fr}
@@ -743,9 +751,9 @@ footer{grid-column:1/-1}
 <div class="pgroup"><h3 class="gt d"><span>03</span>신앙과 삶 · 선택특강</h3>
 <p class="gdesc">둘째 날 오후, 세 주제 중 하나를 골라 들어요. 삶의 구체적인 고민까지도 세상의 흐름이 아닌 ‘오직 성경’의 원리로 돌아가 생각해 보는 시간이에요.</p>
 <div class="lect">
-<div class="lc"><span class="tag d">AI 윤리</span><div class="ph empty" aria-hidden="true"><span>김</span></div><b class="d">김경민 교수</b><span>전남대 여수캠퍼스 · 여수시민교회</span></div>
-<div class="lc"><span class="tag d">공동체</span><div class="ph"><img src="img/lee.jpg" width="600" height="600" loading="lazy" decoding="async" alt="이승범 목사"></div><b class="d">이승범 목사</b><span>광주광산교회</span></div>
-<div class="lc"><span class="tag d">진로</span><div class="ph empty" aria-hidden="true"><span>고</span></div><b class="d">고신대 입학사정관</b></div>
+<div class="lc"><div class="ph empty" aria-hidden="true"><span>김</span></div><div class="lx"><span class="tag d">AI 윤리</span><b class="d">김경민 교수</b><span class="org">전남대 여수캠퍼스 · 여수시민교회</span></div></div>
+<div class="lc"><div class="ph"><img src="img/lee.jpg" width="600" height="600" loading="lazy" decoding="async" alt="이승범 목사"></div><div class="lx"><span class="tag d">공동체</span><b class="d">이승범 목사</b><span class="org">광주광산교회</span></div></div>
+<div class="lc"><div class="ph"><img src="img/bae.jpg" width="600" height="600" loading="lazy" decoding="async" alt="배한솔 입시전문사정관"></div><div class="lx"><span class="tag d">진로</span><b class="d">배한솔 입시전문사정관</b><span class="org">고신대학교 입학관리팀</span><p class="lt">2028 대입 변화와 섬김의 역량으로 준비하는 나의 진로</p></div></div>
 </div></div>
 <div class="pgroup"><h3 class="gt d"><span>04</span>함께하는 즐거움</h3><div class="prog-list">
 <div class="pg"><img src="img/p-fair.jpg" width="900" height="420" loading="lazy" decoding="async" alt="SFC 박람회 부스 앞의 학생들"><div><span class="when">둘째 날 오후</span><h3 class="d">SFC 박람회</h3><p>SFC의 역사와 대학 SFC, 비전트립과 교회연합 사역 등 SFC 다양한 모습을 소개하는 여러 부스를 돌아다니며 체험하는 시간입니다.</p></div></div>
@@ -788,7 +796,7 @@ footer{grid-column:1/-1}
 <section class="teach" id="teach">
 <div class="thead"><h2 class="d"><em>교사세미나</em></h2><svg class="house" viewBox="0 0 120 110" aria-hidden="true"><path d="M6 44 82 30l34 14v66H6z" fill="#fbf5ea"/><path d="M76 6h10v16h14v9H86v26H76V31H62v-9h14z" fill="#a82424"/><circle cx="81" cy="78" r="16" fill="#d39a5e"/></svg></div>
 <p>자녀들의 신앙교육은 가정과 교회 두 축이 함께 가야 합니다. 교회학교 교사로서, 부모로서 자녀들에게 신앙을 어떻게 교육해야 할지 나누는 시간입니다.</p>
-<div class="tspk"><div class="ph empty" aria-hidden="true"><span>소</span></div><div><b class="d">소진희 교수</b><span>고신대 기독교교육과</span></div></div>
+<div class="tspk"><div class="ph"><img src="img/so.jpg" width="600" height="600" loading="lazy" decoding="async" alt="소진희 교수"></div><div><b class="d">소진희 교수</b><span class="deg">Ph.D. 기독교교육 · 교육철학 전공</span></div><ul class="cv"><li>고신대학교 기독교교육과 교수</li><li>ReEd Center 디렉터</li><li>미국 Dordt University 방문연구</li><li>캐나다 SCSBC 객원연구원</li><li>캐나다 ACS 방문연구원</li></ul></div>
 <div class="when"><span class="d tnum">1.15 금 13:00–14:30</span>학생들 점심시간에 따로 진행해요</div>
 </section>
 
