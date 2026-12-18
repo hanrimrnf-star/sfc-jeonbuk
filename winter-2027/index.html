@@ -658,6 +658,86 @@ footer{grid-column:1/-1}
 }
 @media(min-width:1024px) and (max-width:1199px){.t4{grid-column:1/-1}.t5{grid-column:1/-1}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}.js h2 em{background-size:100% 100%}}
+/* ===== 시안: 종이 입회원서 ===== */
+#vJoin .jhead{border-radius:20px 20px 0 0;padding-bottom:6px}
+#vJoin #online{margin-top:0;border-radius:0 0 20px 20px;padding-top:8px}
+#vJoin .back{font-size:14px}
+#vJoin .fnote{text-align:center;font-weight:700;font-size:15px;color:var(--brown);margin:0 0 18px}
+.fhd{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;font-weight:700;color:var(--sub);padding-bottom:10px;border-bottom:1px solid var(--brown)}
+#vJoin .ftitle{font-size:clamp(34px,10vw,52px);letter-spacing:.32em;text-indent:.32em;text-align:center;margin:22px 0 18px;line-height:1}
+.terms{width:100%;border-collapse:collapse;border-top:3px double var(--brown);border-bottom:1px solid var(--brown);font-size:14.5px}
+.terms th{width:78px;text-align:left;vertical-align:top;font-weight:700;color:var(--sub);font-size:13px;padding:11px 10px 10px 0;white-space:nowrap}
+.terms td{padding:9px 0;line-height:1.5}
+.terms tr+tr th,.terms tr+tr td{border-top:1px solid var(--line)}
+.terms td b{color:var(--red)}
+#vJoin .acct{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:0;padding:0;border:0;border-radius:0;background:none}
+#vJoin .acct b{font-size:15px;color:var(--brown)}#vJoin .acct small{font-size:13px;color:var(--sub);display:inline}
+#vJoin .acct .linkb{padding:0;font-size:13.5px;margin-left:auto}
+#vJoin .sh{display:flex;align-items:baseline;gap:10px;font:700 19px "GmarketSans",sans-serif;color:var(--brown);margin:0}
+.sh i{font-style:normal;color:var(--red)}
+#vJoin .apf .grp{background:none;border:0;border-radius:0;padding:22px 0 6px;margin:0}
+#vJoin .grp legend{margin-bottom:6px}
+#vJoin .f{margin-bottom:10px}
+#vJoin .f>span{font-size:12.5px;margin-bottom:0}
+#vJoin .f input,#vJoin .f select{border:0;border-bottom:1.5px solid #cdb9a4;border-radius:0;background-color:transparent;padding:0 2px;min-height:42px}
+#vJoin .f select{background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%234a1c0f' stroke-width='1.6'/%3E%3C/svg%3E") right 4px center no-repeat;appearance:none;-webkit-appearance:none}
+#vJoin .f input:focus,#vJoin .f select:focus{box-shadow:none;border-bottom:2px solid var(--brown)}
+#vJoin .f.need input,#vJoin .f.need select{background-color:#fff4f1;border-bottom-color:var(--red)}
+#vJoin .seg{gap:4px}#vJoin .seg i{min-height:40px;border-radius:6px;font-size:15px}
+#vJoin .plhead{border-top:1px solid var(--brown);padding-top:22px;margin:16px 0 8px}
+#vJoin .cnt{font-size:13.5px;color:var(--sub)}
+#vJoin .bulk{border:0;border-radius:0;background:none;padding:0;margin:0 0 12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+#vJoin .bulk>p{margin:0;flex:1 1 220px;font-size:14px;color:var(--sub)}
+#vJoin .bulk .mo{display:block;margin-top:2px}
+#vJoin .fmsg{flex-basis:100%}
+#vJoin .pltools{margin:0}
+#vJoin .ghelp{background:none;border-left:2px solid var(--line);border-radius:0;padding:2px 0 2px 14px;margin:6px 0 12px;font-size:13.5px}
+#vJoin .ghelp ul{margin:4px 0}
+#vJoin .gwrap{border:0;border-top:2px solid var(--brown);border-bottom:1px solid var(--brown);border-radius:0;background:#fff}
+#vJoin .grid th{background:none}
+#vJoin .plist{gap:0}
+#vJoin .pr{border:0;border-top:1px solid var(--line);border-radius:0;background:none;padding:12px 0 2px;animation:none}
+#vJoin .pr:first-child{border-top:2px solid var(--brown)}
+#vJoin .prh .no{font-size:16px;color:var(--red)}
+#vJoin .addp{border:1.5px solid var(--line)!important;border-radius:10px;min-height:44px;margin:12px 0 0}
+#vJoin .s3{border-top:1px solid var(--brown);padding-top:22px;margin:26px 0 12px}
+#vJoin .agree{background:none;border-radius:0;padding:0;margin:0 0 18px}
+#vJoin #apsubmit{border-radius:12px}
+#vJoin .apdone{position:relative;text-align:left;padding-top:8px}
+.stamp{position:absolute;right:0;top:-6px;width:108px;height:108px;border-radius:50%;border:3px solid var(--red);box-shadow:inset 0 0 0 4px var(--paper),inset 0 0 0 5.5px var(--red);color:var(--red);display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-12deg);opacity:.92}
+.stamp b{font-size:30px;line-height:1.05;letter-spacing:.06em}
+.stamp span{font-size:9.5px;font-weight:700}
+.apdone:not([hidden]) .stamp{animation:stampin .38s cubic-bezier(.2,.9,.3,1.2) both .1s}
+@keyframes stampin{from{opacity:0;transform:rotate(-4deg) scale(1.9)}to{opacity:.92;transform:rotate(-12deg) scale(1)}}
+@media(prefers-reduced-motion:reduce){.apdone:not([hidden]) .stamp{animation:none}}
+#vJoin .apdone h3{font-size:28px;margin:6px 0 4px;padding-right:120px}
+#vJoin .apdone .no{padding-right:120px}
+#vJoin .apdone dl{background:none;border-radius:0;border-top:2px solid var(--brown);border-bottom:1px solid var(--brown);padding:12px 0}
+#vJoin .apdone .acct{padding:10px 0;border-bottom:1px solid var(--line)}
+#vJoin .after2{padding-left:18px;font-size:14px;color:var(--sub)}
+#vJoin .jalt h3,#vJoin .desk h3{font-size:18px;margin:0 0 8px}
+#vJoin .jalt .acct{padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 0 14px}
+#vJoin .desk h3{color:var(--cream)}
+#vJoin .desk .ppl{display:block;margin-top:4px}
+#vJoin .desk .pp{background:none;border:0;border-radius:0;border-top:1px solid rgba(251,245,234,.2);padding:12px 0;margin:0}
+#vJoin .desk .pp:last-child{border-bottom:1px solid rgba(251,245,234,.2);margin-bottom:16px}
+@media(min-width:1024px){
+#vJoin .jhead{display:block;padding:48px 64px 10px}
+#vJoin #online{padding:10px 64px 52px}
+#vJoin .ftitle{margin:30px 0 18px}
+#vJoin .fnote{font-size:16px;margin-bottom:24px}
+#vJoin .mbr{display:none}
+.terms{font-size:15px}.terms th{width:120px}
+#vJoin #online form{column-gap:44px}
+#vJoin #online .grp{padding-top:22px;top:80px}
+#vJoin .bulk .mo{display:none}
+.stamp{width:132px;height:132px}.stamp b{font-size:36px}.stamp span{font-size:11px}
+}
+#vJoin .jhead{clip-path:inset(-40px -40px 0 -40px)}
+#vJoin #online{clip-path:inset(0 -40px -40px -40px)}
+#vJoin .after2{background:none;border-radius:0;padding:0 0 0 18px;margin:14px 0 18px}
+#vJoin #apagain{border:1.5px solid var(--line);border-radius:10px}
+@media(min-width:1024px){#vJoin #online .grp{border-top:1px solid var(--brown);margin-top:16px}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -916,42 +996,37 @@ footer{grid-column:1/-1}
 </div>
 <div class="view" id="vJoin" hidden>
 <section class="jhead">
-<a class="back" href="#hero">← 대회 안내 보기</a>
-<div class="kick"><svg viewBox="0 0 24 24"><use href="#hs"/></svg>교회 대표자용</div>
-<h2 class="d"><em>온라인</em> 입회</h2>
-<p class="lead">2027 전라권역 SFC 겨울중고생대회 선입회 접수 화면이에요. 입회는 교회 단위로, 교회 대표자(인솔 교사·교역자)가 한 번에 접수해요.</p>
-<div class="jsum">
-<div><small>선입회 기간</small><b class="tnum">2026.12.21(월) – 2027.1.3(주일)</b></div>
-<div><small>입회비</small><b>선입회 13만원 · 당일 14만원</b></div>
-<div><small>선입금</small><b>1인 5만원 × 인원수</b></div>
-<div><small>입금자명</small><b>교회명으로 한 번에</b></div>
-</div>
-<ol class="jflow"><li><b>입회원서 작성</b><span>교회 정보와 참가자 명단</span></li><li><b>접수하기</b><span>접수번호를 받아요</span></li><li><b>선입금 입금</b><span>교회명으로 한 번에</span></li></ol>
-<div class="acct"><div><small>광주은행 · 예금주 고은영</small><b>1121-024-645778</b></div><button class="btn sm copy" type="button" data-copy="1121024645778" data-msg="계좌번호를 복사했어요">복사</button></div>
+<a class="back" href="#hero">대회 안내 보기</a>
+<div class="fhd"><span>2027 전라권역 SFC 겨울중고생대회</span><span>교회 대표자 작성</span></div>
+<h2 class="d ftitle">입회원서</h2>
+<p class="fnote">입회는 교회 단위로,<br class="mbr"> 교회 대표자가 한 번에 접수해 주세요.</p>
+<table class="terms">
+<tr><th>선입회 기간</th><td class="tnum">2026. 12. 21(월) – 2027. 1. 3(주일)</td></tr>
+<tr><th>입회비</th><td>선입회 <b>13만원</b>, 당일입회 14만원</td></tr>
+<tr><th>선입금</th><td><b>1인 5만원씩</b>, 접수한 뒤 교회명으로 한 번에 입금</td></tr>
+<tr><th>입금 계좌</th><td><div class="acct"><b>광주은행 1121-024-645778</b><small>예금주 고은영</small><button class="linkb copy" type="button" data-copy="1121024645778" data-msg="계좌번호를 복사했어요">복사</button></div></td></tr>
+</table>
 </section>
 <section id="online" class="apf">
-<div class="kick"><svg viewBox="0 0 24 24"><use href="#hs"/></svg>교회별로 한 번에</div>
-<h2 class="d"><em>입회원서</em> 작성</h2>
 <form id="apform" novalidate>
-<fieldset class="grp"><legend>단체 정보</legend>
+<fieldset class="grp"><legend class="sh"><i>1</i>단체 정보</legend>
 <label class="f"><span>교회명</span><input name="gname" autocomplete="organization" maxlength="60" required placeholder="예: 전남동부교회"></label>
 <label class="f"><span>노회</span><select name="gpres" required><option value="">노회를 골라 주세요</option><option>전라노회</option><option>전남동부노회</option><option>전북노회</option><option>타교단</option></select></label>
 <div class="two">
-<label class="f"><span>대표자</span><input name="grep" autocomplete="name" maxlength="30" required placeholder="인솔 교사·교역자"><small class="hint2">학생 개인은 교회를 통해 입회해 주세요</small></label>
+<label class="f"><span>대표자</span><input name="grep" autocomplete="name" maxlength="30" required placeholder="인솔 교사·교역자"></label>
 <label class="f"><span>대표 연락처</span><input name="gtel" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" required placeholder="010-0000-0000"></label>
 </div>
 </fieldset>
-<p class="mnote">인원이 많은 교회는 <b>PC에서 접수</b>해 주세요. PC에서는 명단을 엑셀처럼 한 번에 복사해 붙여 넣을 수 있어요.</p>
+
+<div class="plhead"><b class="d sh"><i>2</i>참가자</b><span class="cnt" id="apcnt" aria-live="polite">남 0, 여 0, 계 0명</span></div>
 <div class="bulk">
-<b class="d">엑셀 원서를 작성하셨다면 그대로 올리세요</b>
-<p>원서 파일을 올리면 아래 참가자 칸이 채워져요. 접수 전에 한 번 확인해 주세요.</p>
+<p>엑셀 원서가 있으면 파일을 올려 명단을 한 번에 채울 수 있어요. <span class="mo">인원이 많으면 PC에서 접수하는 게 편해요.</span></p>
 <div class="bulkb"><label class="btn sm fileb"><input type="file" id="apfile" accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv">엑셀 원서 올리기</label></div>
 <p class="fmsg" id="apfmsg" role="status" hidden></p>
 </div>
-<div class="plhead"><b class="d">참가자</b><span class="cnt" id="apcnt" aria-live="polite">남 0 · 여 0 · 계 0명</span></div>
 <div class="pltools"><button type="button" class="linkb" id="apclear">모두 지우기</button></div>
 <div class="ghelp">
-<p><b>엑셀·구글 시트·한글·워드의 표</b>에서 <b>이름 · 성별 · 학년 · 연락처 · 교사 숙소</b> 순서로 복사한 뒤, 아래 표의 첫 칸을 누르고 <kbd>Ctrl</kbd>+<kbd>V</kbd> 하세요.</p>
+<p>엑셀, 구글 시트, 한글·워드 표에서 <b>이름, 성별, 학년, 연락처, 교사 숙소</b> 순서로 복사한 뒤, 아래 표의 첫 칸을 누르고 <kbd>Ctrl</kbd>+<kbd>V</kbd> 하세요.</p>
 <ul><li>성별: 남, 여</li><li>학년: 원서 규칙 1~7(중1=1 … 고3=6, 예비대학생=7) 또는 중1~고3 · 예비대학생 · 교사 · 교역자</li><li>교사 숙소: 학년이 교사·교역자인 줄은 ‘함께 / 따로’를 꼭 골라 주세요 (붙여 넣을 때 0은 ‘따로’)</li></ul>
 <p>규칙에 맞지 않는 값은 빨간 칸으로 남아요. 칸을 눌러 목록에서 골라 주세요.</p>
 </div>
@@ -960,7 +1035,8 @@ footer{grid-column:1/-1}
 <datalist id="dl-sex"><option value="남"></option><option value="여"></option></datalist>
 <datalist id="dl-grade"><option value="중1"></option><option value="중2"></option><option value="중3"></option><option value="고1"></option><option value="고2"></option><option value="고3"></option><option value="예비대학생"></option><option value="교사"></option><option value="교역자"></option></datalist>
 <ol class="plist" id="plist"></ol>
-<button type="button" class="btn w addp" id="addp">+ 한 명 추가</button><button type="button" class="btn w addp" id="addg">+ 10줄 추가</button>
+<button type="button" class="btn w addp" id="addp">한 명 더 추가</button><button type="button" class="btn w addp" id="addg">10줄 더 추가</button>
+<h3 class="d sh s3"><i>3</i>확인하고 접수</h3>
 <label class="agree"><input type="checkbox" name="agree" required><span><b>참가자 본인(만 14세 미만은 보호자)에게 개인정보 수집·이용 동의를 받았음을 확인합니다.</b> 수집 항목: 이름, 성별, 학년, 연락처, 소속 교회 · 목적: 대회 입회 처리, 숙소 배정, 연락 · 보유 기간: 대회 종료 후 지체 없이 파기</span></label>
 <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 <div class="apsum" id="apsum"></div>
@@ -968,13 +1044,13 @@ footer{grid-column:1/-1}
 <p class="aperr" id="aperr" role="alert" hidden></p>
 </form>
 <div class="apdone" id="apdone" hidden>
-<div class="okmark" aria-hidden="true">✓</div>
+<div class="stamp" aria-hidden="true"><span>2027 전라 SFC</span><b class="d">접수</b><span>겨울중고생대회</span></div>
 <h3 class="d">접수되었어요</h3>
 <p class="no">접수번호 <b id="dn-id"></b></p>
 <p class="dupw" id="dn-dup" hidden></p>
 <dl id="dn-list"></dl>
 <p class="next">이제 선입금 <b id="dn-fee"></b>을 아래 계좌로 입금해 주시면 선입회가 끝나요.</p>
-<div class="acct"><div><small>광주은행 · 예금주 고은영</small><b>1121-024-645778</b></div><button class="btn sm copy" type="button" data-copy="1121024645778" data-msg="계좌번호를 복사했어요">복사</button></div>
+<div class="acct"><b>광주은행 1121-024-645778</b><small>예금주 고은영</small><button class="linkb copy" type="button" data-copy="1121024645778" data-msg="계좌번호를 복사했어요">복사</button></div>
 <p class="payer">입금자명은 <b id="dn-payer"></b>(으)로, 교회에서 한 번에 입금해 주세요.</p>
 <ul class="after2">
 <li>인원이 늘었다면 추가된 사람만 다시 접수하시면 돼요. 같은 교회 명단에 이어서 들어가요.</li>
@@ -997,13 +1073,13 @@ footer{grid-column:1/-1}
 </li></template>
 </section>
 <section class="jalt">
-<div class="kick"><svg viewBox="0 0 24 24"><use href="#hs"/></svg>온라인 접수가 어려울 때</div>
+<h3 class="d">온라인 접수가 어려울 때</h3>
 <p>엑셀 원서를 작성해 아래 주소로 보내 주세요. 온라인으로 접수하셨다면 메일은 보내지 마세요. 명단이 두 번 들어가요.</p>
-<div class="acct"><div><small>이메일</small><b>dmsdud3454@gmail.com</b></div><button class="btn sm copy" type="button" data-copy="dmsdud3454@gmail.com" data-msg="이메일 주소를 복사했어요">복사</button></div>
+<div class="acct"><b>dmsdud3454@gmail.com</b><button class="linkb copy" type="button" data-copy="dmsdud3454@gmail.com" data-msg="이메일 주소를 복사했어요">복사</button></div>
 <div class="dl"><a class="btn sm" data-dl href="files/apply-2027.xlsx" download="2027_전라권역SFC_겨울_중고생대회_사무입회원서.xlsx">입회원서 다운로드 (엑셀)</a></div>
 </section>
 <section class="desk">
-<div class="kick"><svg viewBox="0 0 24 24"><use href="#hs"/></svg>문의</div>
+<h3 class="d">문의</h3>
 <div class="ppl">
 <div class="pp"><div><small>총무부장</small><b class="d">김연정 운동원</b><span class="tel d">010-8282-1309</span></div><a class="btn t sm" href="tel:01082821309">전화</a></div>
 <div class="pp"><div><small>담당간사</small><b class="d">김규형 간사</b><span class="tel d">010-6686-0127</span></div><a class="btn t sm" href="tel:01066860127">전화</a></div>
@@ -1255,7 +1331,7 @@ document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()
    const noR=staff(d.grade)&&!d.room;
    if(!d.name)lack.name.push(d.el);if(noS)lack.sex.push(d.el);if(noG)lack.grade.push(d.el);if(noR)lack.room.push(d.el);
    if(bad||!d.name||noS||noG||noR)issues++});
-  cnt.textContent=`남 ${m} · 여 ${w} · 계 ${n}명`;
+  cnt.textContent=`남 ${m}, 여 ${w}, 계 ${n}명`;
   sum.innerHTML=n?`선입금 합계 <b>${(n*5).toLocaleString()}만원</b> (1인 5만원)`:'';
   const items=[['name','이름 빠짐'],['sex','성별 빠짐'],['grade','학년 빠짐'],['room','숙소 빠짐'],['bad','규칙에 안 맞는 값']].filter(([k])=>lack[k].length);
   miss.hidden=!(checking&&items.length);miss.innerHTML='';
