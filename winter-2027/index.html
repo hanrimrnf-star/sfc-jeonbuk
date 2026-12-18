@@ -710,7 +710,8 @@ footer{grid-column:1/-1}
 .apdone:not([hidden]) .stamp{animation:stampin .38s cubic-bezier(.2,.9,.3,1.2) both .1s}
 @keyframes stampin{from{opacity:0;transform:rotate(-4deg) scale(1.9)}to{opacity:.92;transform:rotate(-12deg) scale(1)}}
 @media(prefers-reduced-motion:reduce){.apdone:not([hidden]) .stamp{animation:none}}
-#vJoin .apdone h3{font-size:28px;margin:6px 0 4px;padding-right:120px}
+#vJoin .apdone h3{font-size:24px;line-height:1.35;margin:6px 0 16px;padding-right:120px}
+#vJoin .apdone h3 b{color:var(--red);font-size:30px}
 #vJoin .apdone .no{padding-right:120px}
 #vJoin .apdone dl{background:none;border-radius:0;border-top:2px solid var(--brown);border-bottom:1px solid var(--brown);padding:12px 0}
 #vJoin .apdone .acct{padding:10px 0;border-bottom:1px solid var(--line)}
@@ -1044,9 +1045,8 @@ footer{grid-column:1/-1}
 <p class="aperr" id="aperr" role="alert" hidden></p>
 </form>
 <div class="apdone" id="apdone" hidden>
-<div class="stamp" aria-hidden="true"><span>2027 전라 SFC</span><b class="d">접수</b><span>겨울중고생대회</span></div>
-<h3 class="d">접수되었어요</h3>
-<p class="no">접수번호 <b id="dn-id"></b></p>
+<div class="stamp" aria-hidden="true"><span id="dn-pres">2027 전라 SFC</span><b class="d">접수</b><span>겨울중고생대회</span></div>
+<h3 class="d"><b id="dn-church"></b><br>접수되었어요</h3>
 <p class="dupw" id="dn-dup" hidden></p>
 <dl id="dn-list"></dl>
 <p class="next">이제 선입금 <b id="dn-fee"></b>을 아래 계좌로 입금해 주시면 선입회가 끝나요.</p>
@@ -1054,7 +1054,7 @@ footer{grid-column:1/-1}
 <p class="payer">입금자명은 <b id="dn-payer"></b>(으)로, 교회에서 한 번에 입금해 주세요.</p>
 <ul class="after2">
 <li>인원이 늘었다면 추가된 사람만 다시 접수하시면 돼요. 같은 교회 명단에 이어서 들어가요.</li>
-<li>이름을 고치거나 취소할 때는 접수번호와 함께 담당자에게 연락해 주세요.</li>
+<li>이름을 고치거나 취소할 때는 교회명과 노회를 말씀하시고 담당자에게 연락해 주세요.</li>
 <li>이 화면을 캡처해 두시면 문의하실 때 편해요.</li>
 </ul>
 <button type="button" class="btn w" id="apagain">다른 교회 접수하기</button>
@@ -1415,9 +1415,9 @@ document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()
    if(!j.ok){const m={closed:'선입회 기간이 끝나 온라인 접수가 마감되었어요. 당일 입회로 와 주세요.',too_many:`한 번에 ${MAX}명까지 접수할 수 있어요. 나눠서 접수해 주세요.`,agree:'개인정보 수집·이용 동의 확인에 체크해 주세요.'};
     throw new Error(m[j.error]||'입력 내용을 다시 확인해 주세요.')}
    const n=body.people.length,m=body.people.filter(p=>p.sex==='남').length,church=j.group||body.group.name;
-   $('dn-id').textContent=j.id;
+   const pres=j.pres||body.group.pres;$('dn-church').textContent=church;$('dn-pres').textContent=pres||'2027 전라 SFC';
    const dl=$('dn-list');dl.innerHTML='';
-   [['교회',church+' · '+(j.pres||body.group.pres)],['대표자',body.group.rep+' · '+body.group.tel],['인원',`남 ${m} · 여 ${n-m} · 계 ${n}명`],['명단',body.people.map(p=>p.name).join(', ')]].forEach(([a,b])=>{const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=a;dd.textContent=b;dl.append(dt,dd)});
+   [['교회',church+' ('+pres+')'],['대표자',body.group.rep+', '+body.group.tel],['인원',`남 ${m}, 여 ${n-m}, 계 ${n}명`],['명단',body.people.map(p=>p.name).join(', ')]].forEach(([a,b])=>{const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=a;dd.textContent=b;dl.append(dt,dd)});
    const dup=$('dn-dup');dup.hidden=!(j.dups&&j.dups.length);if(!dup.hidden)dup.textContent=`같은 교회에 이미 접수된 이름이 있어요: ${j.dups.join(', ')}. 같은 사람이라면 담당자에게 알려 주세요.`;
    $('dn-fee').textContent=(n*5)+'만원';$('dn-payer').textContent=church;
    store.del(KEY);f.hidden=true;done.hidden=false;done.scrollIntoView({block:'start',behavior:'smooth'});
