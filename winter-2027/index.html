@@ -309,6 +309,8 @@ body.gated{overflow:hidden}
 .hfoot .stu{text-align:left;margin-top:10px}
 .was{text-decoration:line-through;color:#b7a69a;font-weight:500}
 .fee2 .was{font-size:14px}
+.feeb .day,.fee2 .day{font:500 13.5px "Paperlogy",sans-serif;color:#a8968a}
+.feeb .day{margin-left:4px}
 .moreb{display:block;margin:10px 0 0}
 .letter .more[hidden]{display:none}
 .pgroup{margin-top:22px}
@@ -443,7 +445,9 @@ body.gated{overflow:hidden}
 .teach h2 em{background:linear-gradient(transparent 62%,var(--cream) 62%)}
 .teach .when{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:6px;padding:8px 14px 8px 8px;border-radius:16px;background:var(--cream);font-size:14.5px;font-weight:700}
 .teach .when span{background:var(--brown);color:var(--cream);padding:4px 10px 3px;border-radius:999px;font-size:14px}
-.teach .house{position:absolute;right:14px;top:14px;width:64px}
+.teach .thead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:12px}
+.teach .thead h2{margin:0}
+.teach .house{flex:none;width:58px;height:auto;display:block}
 /* way */
 .gate{border:1px solid var(--line);border-radius:16px;overflow:hidden}
 .gate-h{display:flex;align-items:center;gap:12px;padding:14px;background:var(--cream)}
@@ -673,7 +677,7 @@ footer{grid-column:1/-1}
 <div><small>일시</small><b class="d tnum">1.14 목 – 16 토</b></div>
 <div><small>주강사</small><b class="d">안성복 목사 <span>창원교회</span></b></div>
 <div class="full"><small>장소</small><b>국립청소년바이오생명센터 <span>(전북 김제)</span></b></div>
-<div class="full"><small>입회비</small><b><span class="was">14만원</span> 13만원 <span>선입회 시</span></b></div>
+<div class="full"><small>입회비</small><b class="feeb"><span>선입회 시</span> 13만원 <span class="day">당일입회 시 14만원</span></b></div>
 </div>
 </div>
 <div class="cta after"><a class="btn r" href="#join">교회 대표자 입회</a><a class="btn w" href="#program">프로그램 둘러보기</a></div>
@@ -684,7 +688,7 @@ footer{grid-column:1/-1}
 <div class="hln after"><span class="chip"><img src="img/p-pray.jpg" alt=""></span><span class="mid d">국립청소년<br>바이오생명센터</span></div>
 <div class="hln after"><span class="mid2 d">안성복 목사</span><span class="sm">창원교회 · 저녁 경건회</span><span class="chip w"><img src="img/p-group.jpg" alt=""></span></div>
 <div class="hfoot after"><div class="dday" data-dday hidden><b></b><span></span></div>
-<p class="fee2"><b>선입회 13만원</b> <span class="was">14만원</span> · 선입금 5만원 · 교회 단위 접수</p>
+<p class="fee2">선입회 시 <b>13만원</b> <span class="day">· 당일입회 시 14만원</span><br>선입금 5만원 · 교회 단위 접수</p>
 <div class="cta"><a class="btn r" href="#join">교회 대표자 입회</a><a class="btn w" href="#program">프로그램 둘러보기</a></div>
 <p class="stu">학생은 우리 교회 선생님께 참가 신청해 주세요</p></div>
 </div>
@@ -782,9 +786,7 @@ footer{grid-column:1/-1}
 </section>
 
 <section class="teach" id="teach">
-<svg class="house" viewBox="0 0 120 110" aria-hidden="true"><path d="M6 44 82 30l34 14v66H6z" fill="#fbf5ea"/><path d="M76 6h10v16h14v9H86v26H76V31H62v-9h14z" fill="#a82424"/><circle cx="81" cy="78" r="16" fill="#d39a5e"/></svg>
-<div class="kick"><svg viewBox="0 0 24 24"><use href="#hs"/></svg>선생님들, 부모님들께</div>
-<h2 class="d"><em>교사세미나</em></h2>
+<div class="thead"><h2 class="d"><em>교사세미나</em></h2><svg class="house" viewBox="0 0 120 110" aria-hidden="true"><path d="M6 44 82 30l34 14v66H6z" fill="#fbf5ea"/><path d="M76 6h10v16h14v9H86v26H76V31H62v-9h14z" fill="#a82424"/><circle cx="81" cy="78" r="16" fill="#d39a5e"/></svg></div>
 <p>자녀들의 신앙교육은 가정과 교회 두 축이 함께 가야 합니다. 교회학교 교사로서, 부모로서 자녀들에게 신앙을 어떻게 교육해야 할지 나누는 시간입니다.</p>
 <div class="tspk"><div class="ph empty" aria-hidden="true"><span>소</span></div><div><b class="d">소진희 교수</b><span>고신대 기독교교육과</span></div></div>
 <div class="when"><span class="d tnum">1.15 금 13:00–14:30</span>학생들 점심시간에 따로 진행해요</div>
@@ -846,7 +848,7 @@ footer{grid-column:1/-1}
 <details><summary>교사·교역자도 참가하나요? 회비는요?</summary><p>네, 인솔 교사·교역자도 함께 입회하고 회비는 학생과 같아요. 숙소를 운동원과 함께 쓸지 따로 쓸지는 입회할 때 골라요.</p></details>
 <details><summary>선입회하면 무엇이 좋나요?</summary><p>입회비가 14만원에서 13만원이 되고, 선입회하신 모든 분께 ‘날마다 주님과 teen’(27년 1–2월 호)을 드려요.</p></details>
 <details><summary>입금은 어떻게 하나요?</summary><p>선입금 1인 5만원을 인원수만큼 교회명으로 한 번에 입금해요. 나머지 금액은 대회 당일에 내요. 계좌번호는 온라인 입회 화면과 접수 완료 화면에서 안내해요.</p></details>
-<details><summary>무엇을 준비해야 하나요?</summary><p>성경책, 세면도구, 수건 등을 챙겨 주세요. 침구류는 구비되어 있어요.</p></details>
+<details><summary>준비물은 무엇인가요?</summary><p>성경책, 세면도구, 수건 등을 챙겨 주세요. 침구류는 구비되어 있어요.</p></details>
 <details><summary>입회한 학생이 못 가게 되면요?</summary><p>사전 입회한 운동원이 불참할 경우 대체 입회가 가능합니다.</p></details>
 <details><summary>불참하면 환불되나요?</summary><p>환불이 필요한 경우, 선입금 5만원 중 준비비 3만원을 제외한 <b>2만원</b>을 돌려드려요.</p></details>
 </div></div>
